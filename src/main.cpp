@@ -47,7 +47,9 @@ void initialize() {
             pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
             pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
             pros::lcd::print(4, "auto idx = %d ", current_auton);
-            pros::lcd::print(5, "auton time: %.2f ms", auton_time);
+            // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
+            pros::lcd::print(5,"torque %f", upperStoring.get_torque());
+            // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
             pros::lcd::print(6, "Distance: %d", distance.get()); 
             
             // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
@@ -252,12 +254,15 @@ void intakeControl() {
             scoringIntake.move_voltage(6000); // 12000
             storingIntake.move_voltage(6000); // 12000
         } else if (store_on) {
-            scoringIntake.move_voltage(2000);
+             if (upperStoring.get_torque() > 0.53) { // 0.4
+                lowerStoring.move_voltage(12000);
+                upperStoring.move_voltage(0);
+                scoringIntake.move_voltage(1000);
+                pros::delay(100);
+             } else {
+                 scoringIntake.move_voltage(2000);
             storingIntake.move_voltage(12000);
-        } else if (store_on && !middle_on && scoringIntake.get_torque() > 100000) { // 0.4
-            scoringIntake.move_voltage(12000);
-            storingIntake.move_voltage(0);
-            pros::delay(100);
+             }
         } else {
             scoringIntake.move_voltage(12000); // 7000
             storingIntake.move_voltage(12000); // 10800

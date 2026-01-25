@@ -2,10 +2,13 @@
 #include "lemlib/api.hpp"
 #include "autons.hpp"
 #include "globals.hpp"
+#include "pros/abstract_motor.hpp"
 #include "pros/distance.hpp"
 
 pros::Motor scoringIntake(10, pros::MotorGearset::blue);
 pros::MotorGroup storingIntake({-1, -2}, pros::MotorGearset::blue);
+pros::Motor upperStoring(-1, pros::MotorGearset::blue);
+pros::Motor lowerStoring(-2,pros::MotorGearset::blue);
 pros::adi::DigitalOut loader('A');
 pros::adi::DigitalOut middle('B');
 pros::adi::DigitalOut parker('E');
