@@ -10,8 +10,8 @@ pros::adi::DigitalOut middle('B');
 pros::adi::DigitalOut parker('E');
 pros::adi::DigitalOut storer('C');
 pros::adi::DigitalOut descore('D');
-pros::MotorGroup leftMotors({-11, -14, -15}, pros::MotorGearset::blue);
-pros::MotorGroup rightMotors({16, 8, 18}, pros::MotorGearset::blue);
+pros::MotorGroup leftMotors({11, 12, -13}, pros::MotorGearset::blue);
+pros::MotorGroup rightMotors({-18, 19, -20}, pros::MotorGearset::blue);
 
 // ----- SENSORS -----
 
