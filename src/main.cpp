@@ -20,10 +20,10 @@ static int lcd_buttons_rising(); // LCD rising-edge helper
 static void screenTaskFn();
 } // namespace autonSelecter
 
-const char* AUTON_NAMES[] = {"Qual_Left", "Qual_Right", "AWP", "Elim_Left", "Elim_Right", "SKILLS"};
-const int AUTON_COUNT = 6;
+const char* AUTON_NAMES[] = {"LEFT_MIDDLE", "LEFT_LONG", "LEFT_ONLY_LONG", "RIGHT_MIDDLE", "RIGHT_LONG", "RIGHT_ONLY_LONG", "AWP", "SKILLS"};
+const int AUTON_COUNT = 8;
 bool auton_started = false;
-int current_auton = 0;
+int current_auton = 3;
 double auton_time = 0;
 
 void initialize() {
@@ -85,12 +85,14 @@ void autonomous() {
     uint32_t start = pros::millis();
     switch (current_auton) {
         // switch to ELIMRIGHT and ELIMLEFT during elim
-        case 0: QUAL_LEFT(); break;
-        case 1: QUAL_RIGHT(); break;
-        case 2: AWP(); break;
-        case 3: ELIM_LEFT(); break;
-        case 4: ELIM_RIGHT(); break;
-        case 5: SKILLS(); break;
+        case 0: LEFT_MIDDLE(); break;
+        case 1: LEFT_LONG(); break;
+        case 2: LEFT_ONLY_LONG(); break;
+        case 3: RIGHT_MIDDLE(); break;
+        case 4: RIGHT_LONG(); break;
+        case 5: RIGHT_ONLY_LONG(); break;
+        case 6: AWP(); break;
+        case 7: SKILLS(); break;
         default: break;
     }
     auton_time = (pros::millis() - start) / 1000.0;

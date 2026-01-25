@@ -1,8 +1,14 @@
 #include "main.h"
-void QUAL_LEFT();
-void QUAL_RIGHT();
+void LEFT_MIDDLE();
+void LEFT_LONG();
+void LEFT_ONLY_LONG();
+
+void RIGHT_MIDDLE();
+void RIGHT_LONG();
+void RIGHT_ONLY_LONG();
+
 void AWP();
-void ELIM_LEFT();
-void ELIM_RIGHT();
+
 void SKILLS();
+
 void TEST();
