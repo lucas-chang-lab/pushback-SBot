@@ -9,7 +9,8 @@ extern pros::adi::DigitalOut descore;
 extern pros::adi::DigitalOut loader;
 extern pros::adi::DigitalOut storer;
 extern pros::adi::DigitalOut parker;
-extern pros::adi::DigitalOut middle; 
+extern pros::adi::DigitalOut middle;
 
 extern pros::Imu imu;
+extern pros::Distance distance;
 extern lemlib::Chassis chassis;

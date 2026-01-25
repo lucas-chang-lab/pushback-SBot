@@ -2,6 +2,7 @@
 #include "lemlib/api.hpp"
 #include "autons.hpp"
 #include "globals.hpp"
+#include "pros/distance.hpp"
 
 pros::Motor scoringIntake(10, pros::MotorGearset::blue);
 pros::MotorGroup storingIntake({-1, -2}, pros::MotorGearset::blue);
@@ -20,6 +21,7 @@ pros::Optical color(19);
 
 // Inertial Sensor on port 10
 pros::Imu imu(9);
+pros::Distance distance(8);
 
 // tracking wheels
 // horizontal tracking wheel encoder. Rotation sensor, port 20, not reversed

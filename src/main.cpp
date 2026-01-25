@@ -46,9 +46,10 @@ void initialize() {
             pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
             pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
             pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
-            pros::lcd::print(4, "auto idx=%d ", current_auton);
+            pros::lcd::print(4, "auto idx = %d ", current_auton);
             pros::lcd::print(5, "auton time: %.2f ms", auton_time);
-            pros::lcd::print(6, "ScoringIntake torque: %f", scoringIntake.get_torque()); // y
+            pros::lcd::print(6, "Distance: %d", distance.get()); 
+            
             // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
             //  log position telemetry
             lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
@@ -174,14 +175,13 @@ void opcontrol() {
     //  AWP();
     pros::delay(1000);
 
-    pros::Task([=] {
-        while (true) { printf("IMU pitch: %.2f\n", imu.get_pitch()); }
-    });
+    // pros::Task([=] {
+    //     while (true) { printf("IMU pitch: %.2f\n", imu.get_pitch()); }
+    // });
     while (true) {
         control::botDrive();
         control::intakeControl();
         control::setUpKeyBind();
-
         pros::delay(10);
         // printf("IMU pitch: %.2f\n", imu.get_pitch());
         // printf("Right Torque: %.2f\n", rightMotors.get_torque());
