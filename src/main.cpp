@@ -255,11 +255,15 @@ namespace control {
             }
         } else if (r2) {
             if (middle_on) {
-                scoringIntake.move_voltage(12000); // 12000
-                storingIntake.move_voltage(10800); // 12000
+                scoringIntake.move_voltage(-8000); // 12000
+                storingIntake.move_voltage(12000); // 12000
             } else if (isParking) {
                 scoringIntake.move_voltage(6000); // 12000
                 storingIntake.move_voltage(6000); // 12000
+            }else if (store_on){
+                scoringIntake.move_voltage(5000);
+                storingIntake.move_voltage(12000)
+            }
             } else if (store_on && !middle_on && scoringIntake.get_torque() > 1000000) {   // 0.4
                 scoringIntake.move_voltage(0); 
                 storingIntake.move_voltage(12000);

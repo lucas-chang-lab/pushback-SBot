@@ -3,8 +3,8 @@
 #include "autons.hpp"
 #include "globals.hpp"
 
-pros::Motor storingIntake(11, pros::MotorGearset::blue);
-pros::Motor scoringIntake(-19, pros::MotorGearset::blue);
+pros::Motor scoringIntake(10, pros::MotorGearset::blue);
+pros::MotorGroup storingIntake({-1,2}, pros::MotorGearset::blue);
 pros::adi::DigitalOut loader('A');
 pros::adi::DigitalOut middle('B');
 pros::adi::DigitalOut parker('E');

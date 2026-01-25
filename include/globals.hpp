@@ -3,7 +3,7 @@
 extern pros::MotorGroup leftMotors;
 extern pros::MotorGroup rightMotors;
 // ---- Subsystems ----
-extern pros::Motor storingIntake;
+extern pros::MotorGroup storingIntake;
 extern pros::Motor scoringIntake;
 extern pros::adi::DigitalOut descore; 
 extern pros::adi::DigitalOut loader;
