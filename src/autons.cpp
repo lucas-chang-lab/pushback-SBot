@@ -180,7 +180,7 @@ void SKILLS() {
     chassis.moveToPoint(6.25, 33, 1300, {.forwards = false}, false);
     // chassis.swingToHeading(-118, lemlib::DriveSide::LEFT, 700, {}, false);
     score2ndStage2(true, 5);
-    scoringIntake.move_voltage(9000); 
+    scoringIntake.move_voltage(9000);
     // loader
     pros::delay(2000);
     score3rdStage(true, 0);
@@ -340,23 +340,10 @@ void SKILLS() {
 }
 
 void TEST() {
-    // chassis.setPose(-66, 33, 180);
-    // chassis.moveToPose(-66, 20, 180, 2500, {}, false);
-    // score3rdStage(false, 0);
-    // chassis.turnToHeading(130, 1000, {.minSpeed = 25});
-    // chassis.moveToPose(-35, -3, 90, 2000, { .lead = 0.45, .minSpeed = 10, .earlyExitRange = 0.2});
-    // chassis.swingToHeading(90,lemlib::DriveSide::LEFT,1000);
-    // descoreToggle (true,100);
-    // score1stStage(true, 10);
-    // chassis.moveToPoint(60,-8,8000,{.maxSpeed = 110,.minSpeed =110});
-    while (imu.get_pitch() < 1.5) {
-        rightMotors.move(92);
-        leftMotors.move(72);
-    }
-    rightMotors.move(80);
-    leftMotors.move(60);
-
-    pros::delay(2050);
+    chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0, 24, 1000, {});
+    pros::delay(3000);
+    chassis.moveToPoint(0, 0, 1000, {.forwards = false});
 }
 
 namespace {

@@ -1,33 +1,36 @@
 #include "main.h"
-#include "lemlib/api.hpp" 
+#include "lemlib/api.hpp"
 #include "autons.hpp"
 #include "globals.hpp"
-
+#include "pros/abstract_motor.hpp"
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
+
 namespace control {
-    void preauton();
-    void botDrive();
-    void intakeControl();
-    void setUpKeyBind();
-    void rumble();
-}
+void preauton();
+void botDrive();
+void intakeControl();
+void setUpKeyBind();
+void rumble();
+} // namespace control
 
 namespace autonSelecter {
 
 static int lcd_buttons_rising(); // LCD rising-edge helper
 static void screenTaskFn();
-}
+} // namespace autonSelecter
+
 const char* AUTON_NAMES[] = {"Qual_Left", "Qual_Right", "AWP", "Elim_Left", "Elim_Right", "SKILLS"};
 const int AUTON_COUNT = 6;
 bool auton_started = false;
-int  current_auton = 5;
+int current_auton = 0;
 double auton_time = 0;
 
 void initialize() {
-    pros::lcd::initialize(); 
-    chassis.calibrate(); 
+    pros::lcd::initialize();
+    chassis.calibrate();
     control::preauton();
+
     // the default rate is 50. however, if you need to change the rate, you
     // can do the following.
     // lemlib::bufferedStdout().setRate(...);
@@ -35,7 +38,6 @@ void initialize() {
 
     // for more information on how the formatting for the loggers
     // works, refer to the fmtlib docs
-    
 
     // thread to for brain screen and position logging
     pros::Task screenTask([&]() {
@@ -47,8 +49,8 @@ void initialize() {
             pros::lcd::print(4, "auto idx=%d ", current_auton);
             pros::lcd::print(5, "auton time: %.2f ms", auton_time);
             pros::lcd::print(6, "ScoringIntake torque: %f", scoringIntake.get_torque()); // y
-            //pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
-            // log position telemetry
+            // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
+            //  log position telemetry
             lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
             // delay to save resources
             pros::delay(50);
@@ -68,10 +70,7 @@ void initialize() {
     // },"idleTask");
 }
 
-
-
 void disabled() {}
-
 
 void competition_initialize() {}
 
@@ -89,13 +88,12 @@ void autonomous() {
         case 1: QUAL_RIGHT(); break;
         case 2: AWP(); break;
         case 3: ELIM_LEFT(); break;
-        case 4: ELIM_RIGHT();break;
+        case 4: ELIM_RIGHT(); break;
         case 5: SKILLS(); break;
         default: break;
     }
     auton_time = (pros::millis() - start) / 1000.0;
 }
-
 
 namespace autonSelecter {
 
@@ -112,10 +110,8 @@ static void screenTaskFn() {
     while (true) {
         // Status / telemetry
         pros::lcd::print(0, "Auton: %s (%d/%d)", AUTON_NAMES[current_auton], current_auton + 1, AUTON_COUNT);
-        if (!imu.is_calibrating())
-            pros::lcd::print(1, "Heading: %.5f deg", imu.get_heading());
-        else
-            pros::lcd::print(1, "Heading: (calibrating)");
+        if (!imu.is_calibrating()) pros::lcd::print(1, "Heading: %.5f deg", imu.get_heading());
+        else pros::lcd::print(1, "Heading: (calibrating)");
 
         pros::lcd::print(6, "[L]/[R] Auton Select");
         pros::lcd::print(7, "[C] IMU reset");
@@ -135,18 +131,16 @@ static void screenTaskFn() {
                 // if you want LEFT to go backward:
                 current_auton = (current_auton - 1 + AUTON_COUNT) % AUTON_COUNT;
             }
-            if (rising & LCD_BTN_RIGHT) {
-                current_auton = (current_auton + 1) % AUTON_COUNT;
-            }
+            if (rising & LCD_BTN_RIGHT) { current_auton = (current_auton + 1) % AUTON_COUNT; }
 
             // Center button: IMU reset
             if (rising & LCD_BTN_CENTER) {
-                //pros::lcd::print(3, "IMU: Resetting...");
-                //imu.reset();
-                //while (imu.is_calibrating()) pros::delay(100);
-                //imu.tare_heading();
-                //pros::lcd::print(3, "IMU: Ready       ");
-                //chassis.calibrate(); 
+                // pros::lcd::print(3, "IMU: Resetting...");
+                // imu.reset();
+                // while (imu.is_calibrating()) pros::delay(100);
+                // imu.tare_heading();
+                // pros::lcd::print(3, "IMU: Ready       ");
+                // chassis.calibrate();
             }
         } else {
             // Still call to clear the rising edge even when locked
@@ -159,178 +153,172 @@ static void screenTaskFn() {
 
 } // namespace autonSelecter
 
- 	double turnCurve = 4.9;
-	double forwardCurve = 3.8;
-    bool loader_on = false;
-    bool parker_on = false;
-    bool store_on = true;
-    bool descore_on = true;
-    bool isParking = false;
-    bool middle_on = false;
+double turnCurve = 4.9;
+double forwardCurve = 3.8;
+bool loader_on = false;
+bool parker_on = false;
+bool store_on = true;
+bool descore_on = true;
+bool isParking = false;
+bool middle_on = false;
 
 void opcontrol() {
     // controller
     // loop to continuously update motors
     control::preauton();
     control::rumble();
-    //descore.set_value(descore_on);
-    // QUAL_LEFT();
-    // QUAL_RIGHT();
-    // pros::delay(3000);
-    // AWP();
+    // descore.set_value(descore_on);
+    //  QUAL_LEFT();
+    //  QUAL_RIGHT();
+    //  pros::delay(3000);
+    //  AWP();
     pros::delay(1000);
-    
+
     pros::Task([=] {
-        while (true) {
-            printf("IMU pitch: %.2f\n", imu.get_pitch());
-        }
+        while (true) { printf("IMU pitch: %.2f\n", imu.get_pitch()); }
     });
-    while (true) {        
+    while (true) {
         control::botDrive();
         control::intakeControl();
-        control::setUpKeyBind(); 
+        control::setUpKeyBind();
 
         pros::delay(10);
         // printf("IMU pitch: %.2f\n", imu.get_pitch());
         // printf("Right Torque: %.2f\n", rightMotors.get_torque());
         // printf("Left Torque: %.2f\n", leftMotors.get_torque());
-
     }
 }
 
 namespace control {
-    void preauton() {
-        scoringIntake.set_brake_mode(pros::MotorBrake::coast);
-        storingIntake.set_brake_mode(pros::MotorBrake::coast);
-        leftMotors.set_brake_mode(pros::MotorBrake::brake);
-        rightMotors.set_brake_mode(pros::MotorBrake::brake);
+void preauton() {
+    scoringIntake.set_brake_mode(pros::MotorBrake::coast);
+    storingIntake.set_brake_mode(pros::MotorBrake::coast);
+    leftMotors.set_brake_mode(pros::MotorBrake::brake);
+    rightMotors.set_brake_mode(pros::MotorBrake::brake);
 
-        
+    loader.set_value(loader_on);
+    // descore.set_value(descore_on);
+    middle.set_value(middle_on);
+    storer.set_value(store_on);
+    parker.set_value(parker_on);
+}
 
-        loader.set_value(loader_on);
-        //descore.set_value(descore_on);
-        middle.set_value(middle_on);
-        storer.set_value(store_on);
-        parker.set_value(parker_on);
-    }
-    void botDrive() {
-        // double a1_raw = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X); // turn
-        // double a2_raw = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);  // forward
-        // double a1 = a1_raw / 127.0 * 100.0;
-        // double a2 = a2_raw / 127.0 * 100.0;
-        // double curvea2 = (powf(M_E, -(forwardCurve / 10.0)) +
-        //           powf(M_E, (fabs(a2) - 100.0) / 10.0) *
-        //               (1 - powf(M_E, -(forwardCurve / 10.0)))) *
-        //          a2;
-        // double curvea1 = (powf(M_E, -(turnCurve / 10.0)) +
-        //           powf(M_E, (fabs(a1) - 100.0) / 10.0) *
-        //               (1 - powf(M_E, -(turnCurve / 10.0)))) *
-        //          a1;
-        // double driveL_pct = curvea1 + curvea2;
-        // double driveR_pct = curvea2 - curvea1;
-        // driveL_pct = std::clamp(driveL_pct, -100.0, 100.0);
-        // driveR_pct = std::clamp(driveR_pct, -100.0, 100.0);
-        // double driveL_cmd = driveL_pct * 1.27; 
-        // double driveR_cmd = driveR_pct * 1.27;
-        // leftMotors.move(driveL_cmd);
-        // rightMotors.move(driveR_cmd);
-        int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-        int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
-        chassis.arcade(leftY, rightX, false,0.5);
-        pros::delay(25);
-    }
+void botDrive() {
+    // double a1_raw = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X); // turn
+    // double a2_raw = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);  // forward
+    // double a1 = a1_raw / 127.0 * 100.0;
+    // double a2 = a2_raw / 127.0 * 100.0;
+    // double curvea2 = (powf(M_E, -(forwardCurve / 10.0)) +
+    //           powf(M_E, (fabs(a2) - 100.0) / 10.0) *
+    //               (1 - powf(M_E, -(forwardCurve / 10.0)))) *
+    //          a2;
+    // double curvea1 = (powf(M_E, -(turnCurve / 10.0)) +
+    //           powf(M_E, (fabs(a1) - 100.0) / 10.0) *
+    //               (1 - powf(M_E, -(turnCurve / 10.0)))) *
+    //          a1;
+    // double driveL_pct = curvea1 + curvea2;
+    // double driveR_pct = curvea2 - curvea1;
+    // driveL_pct = std::clamp(driveL_pct, -100.0, 100.0);
+    // driveR_pct = std::clamp(driveR_pct, -100.0, 100.0);
+    // double driveL_cmd = driveL_pct * 1.27;
+    // double driveR_cmd = driveR_pct * 1.27;
+    // leftMotors.move(driveL_cmd);
+    // rightMotors.move(driveR_cmd);
+    int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+    int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+    chassis.arcade(leftY, rightX, false, 0.4);
+    pros::delay(25);
+}
 
-    void intakeControl() {
-        bool r1 = controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
-        bool r2 = controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
+void intakeControl() {
+    bool r1 = controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
+    bool r2 = controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
 
-        if (r1) {
-            if(isParking){
-                scoringIntake.move_voltage(-6000);
-                storingIntake.move_voltage(-6000);
-            }
-            else{
-                scoringIntake.move_voltage(-12000);
-                storingIntake.move_voltage(-12000);
-            }
-        } else if (r2) {
-            if (middle_on) {
-                scoringIntake.move_voltage(-8000); // 12000
-                storingIntake.move_voltage(12000); // 12000
-            } else if (isParking) {
-                scoringIntake.move_voltage(6000); // 12000
-                storingIntake.move_voltage(6000); // 12000
-            }else if (store_on){
-                scoringIntake.move_voltage(5000);
-                storingIntake.move_voltage(12000)
-            }
-            } else if (store_on && !middle_on && scoringIntake.get_torque() > 1000000) {   // 0.4
-                scoringIntake.move_voltage(0); 
-                storingIntake.move_voltage(12000);
-                pros::delay(100);
-            } else {
-                scoringIntake.move_voltage(12000); // 7000
-                storingIntake.move_voltage(12000); // 10800
-            }
+    if (r1) {
+        if (isParking) {
+            scoringIntake.move_voltage(-6000);
+            storingIntake.move_voltage(-6000);
         } else {
-            scoringIntake.move_voltage(0);
-            storingIntake.move_voltage(0);
+            scoringIntake.move_voltage(-12000);
+            storingIntake.move_voltage(-12000);
         }
+    } else if (r2) {
+        if (middle_on) {
+            scoringIntake.move_voltage(-8000); // 12000
+            storingIntake.move_voltage(12000); // 12000
+        } else if (isParking) {
+            scoringIntake.move_voltage(6000); // 12000
+            storingIntake.move_voltage(6000); // 12000
+        } else if (store_on) {
+            scoringIntake.move_voltage(2000);
+            storingIntake.move_voltage(12000);
+        } else if (store_on && !middle_on && scoringIntake.get_torque() > 100000) { // 0.4
+            scoringIntake.move_voltage(12000);
+            storingIntake.move_voltage(0);
+            pros::delay(100);
+        } else {
+            scoringIntake.move_voltage(12000); // 7000
+            storingIntake.move_voltage(12000); // 10800
+        }
+    } else {
+        scoringIntake.move_voltage(0);
+        storingIntake.move_voltage(0);
     }
-    void setUpKeyBind() {
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
+}
+
+void setUpKeyBind() {
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
         loader_on = !loader_on;
         if (loader_on) { store_on = true; }
         if (middle_on) { middle_on = false; }
         storer.set_value(store_on);
         middle.set_value(middle_on);
         loader.set_value(loader_on);
-        }
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
-            descore_on = !descore_on;
-            descore.set_value(descore_on);
-        }
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-            middle_on = !middle_on;
-            store_on = true;
-            storer.set_value(store_on);
-            middle.set_value(middle_on);
-        }
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-            if(!middle_on){store_on = !store_on;}
-            middle_on = false;
-            middle.set_value(middle_on);
-            storer.set_value(store_on);
-        }
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-                parker_on = !parker_on;
-                parker.set_value(parker_on);
-        }
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
-            controller.rumble("-.-");
-            isParking = !isParking;
-        }
     }
-    void rumble() {
-        pros::Task([=] {
-            while (true) {
-                if ((!middle_on && !store_on) || middle_on) {
-                    controller.rumble(".");
-                    pros::delay(500);
-                }
-                else{
-                    controller.rumble(" ");
-                    pros::delay(2000);  
-                }
-                if (isParking) {
-                    controller.rumble("-");
-                    pros::delay(500);
-                }
-                else{
-                    controller.rumble(" ");
-                    pros::delay(2000);
-                }
-            } 
-        });
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
+        descore_on = !descore_on;
+        descore.set_value(descore_on);
+    }
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+        middle_on = !middle_on;
+        store_on = true;
+        storer.set_value(store_on);
+        middle.set_value(middle_on);
+    }
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+        if (!middle_on) { store_on = !store_on; }
+        middle_on = false;
+        middle.set_value(middle_on);
+        storer.set_value(store_on);
+    }
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+        parker_on = !parker_on;
+        parker.set_value(parker_on);
+    }
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+        controller.rumble("-.-");
+        isParking = !isParking;
     }
 }
+
+void rumble() {
+    pros::Task([=] {
+        while (true) {
+            if ((!middle_on && !store_on) || middle_on) {
+                controller.rumble(".");
+                pros::delay(500);
+            } else {
+                controller.rumble(" ");
+                pros::delay(2000);
+            }
+            if (isParking) {
+                controller.rumble("-");
+                pros::delay(500);
+            } else {
+                controller.rumble(" ");
+                pros::delay(2000);
+            }
+        }
+    });
+}
+} // namespace control

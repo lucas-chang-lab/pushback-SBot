@@ -1,26 +1,25 @@
 #include "main.h"
-#include "lemlib/api.hpp" 
+#include "lemlib/api.hpp"
 #include "autons.hpp"
 #include "globals.hpp"
 
 pros::Motor scoringIntake(10, pros::MotorGearset::blue);
-pros::MotorGroup storingIntake({-1,2}, pros::MotorGearset::blue);
+pros::MotorGroup storingIntake({-1, -2}, pros::MotorGearset::blue);
 pros::adi::DigitalOut loader('A');
 pros::adi::DigitalOut middle('B');
 pros::adi::DigitalOut parker('E');
 pros::adi::DigitalOut storer('C');
 pros::adi::DigitalOut descore('D');
-pros::MotorGroup leftMotors({11, 12, -13}, pros::MotorGearset::blue);
-pros::MotorGroup rightMotors({-18, 19, -20}, pros::MotorGearset::blue);
+pros::MotorGroup leftMotors({-11, 12, -13}, pros::MotorGearset::blue);
+pros::MotorGroup rightMotors({-18, 19, 20}, pros::MotorGearset::blue);
 
 // ----- SENSORS -----
 
 pros::Rotation horizontal_encoder(4);
-pros::Optical color(19);   
-
+pros::Optical color(19);
 
 // Inertial Sensor on port 10
-pros::Imu imu(12);
+pros::Imu imu(9);
 
 // tracking wheels
 // horizontal tracking wheel encoder. Rotation sensor, port 20, not reversed
@@ -33,14 +32,14 @@ lemlib::TrackingWheel horizontal(&horizontalEnc, lemlib::Omniwheel::NEW_325, -2.
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
                               &rightMotors, // right motor group
-                              11.5, // 10 inch track width
+                              10, // 10 inch track width
                               lemlib::Omniwheel::NEW_325, // using new 4" omnis
                               450, // drivetrain rpm is 360
-                              6 // horizontal drift is 2. If we had traction wheels, it would have been 8
+                              8 // horizontal drift is 2. If we had traction wheels, it would have been 8
 );
 
 // lateral motion controller
-lemlib::ControllerSettings linearController(9, // proportional gain (kP)
+lemlib::ControllerSettings linearController(8.2, // proportional gain (kP)
                                             0, // integral gain (kI)
                                             35, // derivative gain (kD)
                                             3, // anti windup
@@ -52,7 +51,7 @@ lemlib::ControllerSettings linearController(9, // proportional gain (kP)
 );
 
 // angular motion controller
-lemlib::ControllerSettings angularController(1.88, // proportional gain (kP)
+lemlib::ControllerSettings angularController(2.12, // proportional gain (kP)
                                              0.082, // integral gain (kI)
                                              12, // derivative gain (kD)
                                              3, // anti windup
@@ -66,7 +65,7 @@ lemlib::ControllerSettings angularController(1.88, // proportional gain (kP)
 // sensors for odometry
 lemlib::OdomSensors sensors(nullptr, // vertical tracking wheel
                             nullptr, // vertical tracking wheel 2, set to nullptr as we don't have a second one
-                            &horizontal, // horizontal tracking wheel
+                            nullptr, // &horizontal, // horizontal tracking wheel
                             nullptr, // horizontal tracking wheel 2, set to nullptr as we don't have a second one
                             &imu // inertial sensor
 );
