@@ -96,7 +96,7 @@ void autonomous() {
         case 4: RIGHT_LONG(); break;
         case 5: RIGHT_ONLY_LONG(); break;
         case 6: AWP(); break;
-        case 7: TEST(); break; //SKILLS();
+        case 7: SKILLS(); break; //SKILLS();
         
         default: break;
     }
