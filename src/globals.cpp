@@ -24,7 +24,8 @@ pros::Optical color(19);
 
 // Inertial Sensor on port 10
 pros::Imu imu(9);
-pros::Distance distance(8);
+pros::Distance distance_front(8);
+pros::Distance distance_left(7);
 
 // tracking wheels
 // horizontal tracking wheel encoder. Rotation sensor, port 20, not reversed

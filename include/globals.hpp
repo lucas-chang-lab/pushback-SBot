@@ -14,5 +14,6 @@ extern pros::adi::DigitalOut parker;
 extern pros::adi::DigitalOut middle;
 
 extern pros::Imu imu;
-extern pros::Distance distance;
+extern pros::Distance distance_front;
+extern pros::Distance distance_left;
 extern lemlib::Chassis chassis;

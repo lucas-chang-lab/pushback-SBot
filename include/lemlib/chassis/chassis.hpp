@@ -680,6 +680,10 @@ class Chassis {
          * @endcode
          */
         void moveToPoint(float x, float y, int timeout, MoveToPointParams params = {}, bool async = true);
+
+        void moveToWallDistance(float targetD, int timeout, MoveToPointParams params, float targetHeadingRad,
+                                bool async);
+        
         /**
          * @brief Move the chassis along a path
          *

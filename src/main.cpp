@@ -51,7 +51,7 @@ void initialize() {
             // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
             pros::lcd::print(5, "torque %f", upperStoring.get_torque());
             // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
-            pros::lcd::print(6, "Distance: %d", distance.get());
+            pros::lcd::print(6, "Distance: %d", distance_front.get());
 
             // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
             //  log position telemetry
