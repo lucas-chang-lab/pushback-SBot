@@ -182,9 +182,9 @@ void opcontrol() {
     //  AWP();
     pros::delay(1000);
 
-    // pros::Task([=] {
-    //     while (true) { printf("IMU pitch: %.2f\n", imu.get_pitch()); }
-    // });
+    pros::Task([=] {
+        while (true) { printf("IMU pitch: %.2f\n", imu.get_pitch()); }
+    });
     while (true) {
         control::botDrive();
         control::intakeControl();
