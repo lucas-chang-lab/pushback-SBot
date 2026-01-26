@@ -10,16 +10,15 @@ namespace Utility {
     double mmToInch(double mm);
 }
 
-void lemlib::Chassis::moveToWallDistance(float targetD, int timeout,
-                                        MoveToPointParams params,
-                                        float targetHeadingRad,
-                                        bool async) {
+void lemlib::Chassis::moveToWallDistance(float targetD, float targetHeadingDeg, int timeout, MoveToPointParams params,
+                                         bool async) {
+    
     params.earlyExitRange = fabs(params.earlyExitRange);
     this->requestMotionStart();
     if (!this->motionRunning) return;
 
     if (async) {
-        pros::Task task([&]() { moveToWallDistance(targetD, timeout, params, targetHeadingRad, false); });
+        pros::Task task([&]() { moveToWallDistance(targetD, targetHeadingDeg, timeout, params, false); });
         this->endMotion();
         pros::delay(10);
         return;
@@ -63,18 +62,27 @@ void lemlib::Chassis::moveToWallDistance(float targetD, int timeout,
 
         float lateralOut = lateralPID.update(lateralError);
 
-        float angularOut = 0;
-        if (!close) {
-            const Pose pose = getPose(true, true);
-            float angErr = angleError(pose.theta, targetHeadingRad);
-            angularOut = angularPID.update(radToDeg(angErr));
-        }
+        // float angularOut = 0;
+        // if (!close) {
+        //     const Pose pose = getPose(false, false);
+        //     float angErr = angleError(pose.theta, targetHeadingDeg, false);
+        //     angularOut = angularPID.update(angErr);
+        // }
+        const Pose pose = getPose(false, false);
+        float angErr = angleError(pose.theta, targetHeadingDeg, false);
 
-        angularOut = std::clamp(angularOut, -params.maxSpeed, params.maxSpeed);
+        if (fabs(angErr) < 1.0f) angErr = 0;
+
+        float angularOut = angularPID.update(angErr);
+
+        float maxTurn = close ? 15.0f : params.maxSpeed;  
+        angularOut = std::clamp(angularOut, -maxTurn, maxTurn);
+
+        // angularOut = std::clamp(angularOut, -params.maxSpeed, params.maxSpeed);
         angularOut = slew(angularOut, prevAngularOut, angularSettings.slew);
 
         lateralOut = std::clamp(lateralOut, -params.maxSpeed, params.maxSpeed);
-        if (!close) lateralOut = slew(lateralOut, prevLateralOut, lateralSettings.slew);
+        lateralOut = slew(lateralOut, prevLateralOut, lateralSettings.slew);
 
         if (lateralOut < fabs(params.minSpeed) && lateralOut > 0) lateralOut = fabs(params.minSpeed);
         if (-lateralOut < fabs(params.minSpeed) && lateralOut < 0) lateralOut = -fabs(params.minSpeed);

@@ -12,6 +12,7 @@ void botDrive();
 void intakeControl();
 void setUpKeyBind();
 void rumble();
+bool opticalBlock();
 } // namespace control
 
 namespace autonSelecter {
@@ -291,6 +292,14 @@ void setUpKeyBind() {
         descore.set_value(descore_on);
     }
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+        if (!middle_on) {
+            while (opticalBlock()) {
+                scoringIntake.move_voltage(-8000);
+                storingIntake.move_voltage(-6500);
+                pros::delay(5);
+            }
+        }
+        pros::delay(100);
         middle_on = !middle_on;
         store_on = true;
         storer.set_value(store_on);
@@ -332,4 +341,11 @@ void rumble() {
         }
     });
 }
+
+bool opticalBlock() {
+    int hue = optical.get_hue();
+    bool isRed  = (hue >= 0 && hue <= 20) || (hue >= 340 && hue <= 360);
+    bool isBlue = (hue >= 155 && hue <= 240);
+    return isRed || isBlue;
 } // namespace control
+}

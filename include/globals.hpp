@@ -16,4 +16,6 @@ extern pros::adi::DigitalOut middle;
 extern pros::Imu imu;
 extern pros::Distance distance_front;
 extern pros::Distance distance_left;
+extern pros::Optical optical;
+
 extern lemlib::Chassis chassis;

@@ -20,12 +20,12 @@ pros::MotorGroup rightMotors({-18, 19, 20}, pros::MotorGearset::blue);
 // ----- SENSORS -----
 
 pros::Rotation horizontal_encoder(4);
-pros::Optical color(19);
 
 // Inertial Sensor on port 10
 pros::Imu imu(9);
 pros::Distance distance_front(4);
 pros::Distance distance_left(5);
+pros::Optical optical(7);
 
 // tracking wheels
 // horizontal tracking wheel encoder. Rotation sensor, port 20, not reversed

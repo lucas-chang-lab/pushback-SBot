@@ -338,7 +338,7 @@ void SKILLS() {
 
 void TEST() {
     chassis.setPose(0, 0, 0);
-    chassis.moveToWallDistance(300, 4000, {.forwards = true, .maxSpeed = 80}, M_PI / 2);
+    chassis.moveToWallDistance(300, 0, 4000, {.forwards = true, .maxSpeed = 80});
 }
 namespace {
 void score3rdStage(bool state, int waitTime) {
