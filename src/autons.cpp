@@ -5,6 +5,7 @@
 #include "lemlib/chassis/chassis.hpp"
 #include "pros/abstract_motor.hpp"
 #include "pros/motors.h"
+#include <cmath>
 
 namespace {
 pros::Task* wiggleTask = nullptr;
@@ -337,11 +338,8 @@ void SKILLS() {
 
 void TEST() {
     chassis.setPose(0, 0, 0);
-    chassis.moveToPoint(0, 24, 1000, {});
-    pros::delay(3000);
-    chassis.moveToPoint(0, 0, 1000, {.forwards = false});
+    chassis.moveToWallDistance(300, 4000, {.forwards = true, .maxSpeed = 80}, M_PI / 2);
 }
-
 namespace {
 void score3rdStage(bool state, int waitTime) {
     pros::Task([=] {

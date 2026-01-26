@@ -24,7 +24,7 @@ const char* AUTON_NAMES[] = {"LEFT_MIDDLE",     "LEFT_LONG", "LEFT_ONLY_LONG", "
                              "RIGHT_ONLY_LONG", "AWP",       "SKILLS"};
 const int AUTON_COUNT = 8;
 bool auton_started = false;
-int current_auton = 3;
+int current_auton = 7;
 double auton_time = 0;
 
 void initialize() {
@@ -95,7 +95,8 @@ void autonomous() {
         case 4: RIGHT_LONG(); break;
         case 5: RIGHT_ONLY_LONG(); break;
         case 6: AWP(); break;
-        case 7: SKILLS(); break;
+        case 7: TEST(); break; //SKILLS();
+        
         default: break;
     }
     auton_time = (pros::millis() - start) / 1000.0;
@@ -251,7 +252,7 @@ void intakeControl() {
         }
     } else if (r2) {
         if (middle_on) {
-            scoringIntake.move_voltage(-8000); // 12000
+            scoringIntake.move_voltage(-3500); // 12000
             storingIntake.move_voltage(12000); // 12000
         } else if (isParking) {
             scoringIntake.move_voltage(6000); // 12000
@@ -296,7 +297,7 @@ void setUpKeyBind() {
         middle.set_value(middle_on);
     }
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-        if (!middle_on) { store_on = !store_on; }
+        store_on = !store_on;
         middle_on = false;
         middle.set_value(middle_on);
         storer.set_value(store_on);
