@@ -58,7 +58,7 @@ void LEFT_ONLY_LONG() {}
 
 void RIGHT_MIDDLE() {
     chassis.setPose(0, 0, 14);
-    //loaderToggle(true, 800);
+    // loaderToggle(true, 800);
     storing(true, 0);
     chassis.moveToPose(6.2, 28.7, 14, 1500, {.earlyExitRange = 3});
     loaderToggle(false, 1500);
@@ -81,9 +81,7 @@ void RIGHT_MIDDLE() {
     chassis.moveToPose(44, 42, 178, 4000, {.forwards = false, .lead = 0.4, .maxSpeed = 60, .earlyExitRange = 2});
 }
 
-void RIGHT_LONG() {
-
-}
+void RIGHT_LONG() {}
 
 void RIGHT_ONLY_LONG() {
     chassis.setPose(0, 0, 14);
@@ -119,7 +117,6 @@ void RIGHT_ONLY_LONG() {
     //     chassis.turnToHeading(180, 600);
     //     chassis.moveToPose(43.5, 35, 180, 4000, {.forwards = false, .maxSpeed = 80, .earlyExitRange = 0.2});
 }
-
 
 void AWP() {
     chassis.setPose(0, 0, -90);
@@ -165,8 +162,6 @@ void AWP() {
     score3rdStage(true, 1350);
     pros::delay(2000);
 }
-
-
 
 ASSET(testing_txt);
 

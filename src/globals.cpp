@@ -8,11 +8,11 @@
 pros::Motor scoringIntake(10, pros::MotorGearset::blue);
 pros::MotorGroup storingIntake({-1, -2}, pros::MotorGearset::blue);
 pros::Motor upperStoring(-1, pros::MotorGearset::blue);
-pros::Motor lowerStoring(-2,pros::MotorGearset::blue);
+pros::Motor lowerStoring(-2, pros::MotorGearset::blue);
 pros::adi::DigitalOut loader('C');
-pros::adi::DigitalOut middle('B');
+pros::adi::DigitalOut middle('A');
 pros::adi::DigitalOut parker('E');
-pros::adi::DigitalOut storer('A');
+pros::adi::DigitalOut storer('B');
 pros::adi::DigitalOut descore('D');
 pros::MotorGroup leftMotors({-11, 12, -13}, pros::MotorGearset::blue);
 pros::MotorGroup rightMotors({-18, 19, 20}, pros::MotorGearset::blue);

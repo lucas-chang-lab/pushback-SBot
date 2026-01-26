@@ -20,7 +20,8 @@ static int lcd_buttons_rising(); // LCD rising-edge helper
 static void screenTaskFn();
 } // namespace autonSelecter
 
-const char* AUTON_NAMES[] = {"LEFT_MIDDLE", "LEFT_LONG", "LEFT_ONLY_LONG", "RIGHT_MIDDLE", "RIGHT_LONG", "RIGHT_ONLY_LONG", "AWP", "SKILLS"};
+const char* AUTON_NAMES[] = {"LEFT_MIDDLE",     "LEFT_LONG", "LEFT_ONLY_LONG", "RIGHT_MIDDLE", "RIGHT_LONG",
+                             "RIGHT_ONLY_LONG", "AWP",       "SKILLS"};
 const int AUTON_COUNT = 8;
 bool auton_started = false;
 int current_auton = 3;
@@ -48,10 +49,10 @@ void initialize() {
             pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
             pros::lcd::print(4, "auto idx = %d ", current_auton);
             // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
-            pros::lcd::print(5,"torque %f", upperStoring.get_torque());
+            pros::lcd::print(5, "torque %f", upperStoring.get_torque());
             // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
-            pros::lcd::print(6, "Distance: %d", distance.get()); 
-            
+            pros::lcd::print(6, "Distance: %d", distance.get());
+
             // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
             //  log position telemetry
             lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
@@ -186,7 +187,9 @@ void opcontrol() {
         control::botDrive();
         control::intakeControl();
         control::setUpKeyBind();
+
         pros::delay(10);
+
         // printf("IMU pitch: %.2f\n", imu.get_pitch());
         // printf("Right Torque: %.2f\n", rightMotors.get_torque());
         // printf("Left Torque: %.2f\n", leftMotors.get_torque());
@@ -253,16 +256,16 @@ void intakeControl() {
         } else if (isParking) {
             scoringIntake.move_voltage(6000); // 12000
             storingIntake.move_voltage(6000); // 12000
-        } else if (store_on) {
-             if (upperStoring.get_torque() > 0.53) { // 0.4
+        } else if (!store_on) {
+            if (upperStoring.get_torque() > 0.53) { // 0.53
                 lowerStoring.move_voltage(12000);
                 upperStoring.move_voltage(0);
                 scoringIntake.move_voltage(1000);
                 pros::delay(100);
-             } else {
-                 scoringIntake.move_voltage(2000);
-            storingIntake.move_voltage(12000);
-             }
+            } else {
+                scoringIntake.move_voltage(2000);
+                storingIntake.move_voltage(12000);
+            }
         } else {
             scoringIntake.move_voltage(12000); // 7000
             storingIntake.move_voltage(12000); // 10800
