@@ -25,7 +25,8 @@ pros::Rotation horizontal_encoder(4);
 pros::Imu imu(9);
 pros::Distance distance_front(4);
 pros::Distance distance_left(5);
-pros::Optical optical(7);
+pros::Optical backop(7);
+pros::Optical frontop(14);
 
 // tracking wheels
 // horizontal tracking wheel encoder. Rotation sensor, port 20, not reversed

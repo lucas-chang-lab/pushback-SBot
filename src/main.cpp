@@ -12,7 +12,7 @@ void botDrive();
 void intakeControl();
 void setUpKeyBind();
 void rumble();
-bool opticalBlock();
+bool opticalBlock(int hue);
 } // namespace control
 
 namespace autonSelecter {
@@ -183,7 +183,10 @@ void opcontrol() {
     pros::delay(1000);
 
     pros::Task([=] {
-        while (true) { printf("IMU pitch: %.2f\n", imu.get_pitch()); }
+        while (true) {
+            printf("IMU pitch: %.2f\n", imu.get_pitch());
+            pros::delay(50);
+        }
     });
     while (true) {
         control::botDrive();
@@ -293,7 +296,7 @@ void setUpKeyBind() {
     }
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
         if (!middle_on) {
-            while (opticalBlock()) {
+            while (opticalBlock(frontop.get_hue()) || opticalBlock(backop.get_hue())) {
                 scoringIntake.move_voltage(-8000);
                 storingIntake.move_voltage(-6500);
                 pros::delay(5);
@@ -342,9 +345,8 @@ void rumble() {
     });
 }
 
-bool opticalBlock() {
-    int hue = optical.get_hue();
-    bool isRed  = (hue >= 0 && hue <= 20) || (hue >= 340 && hue <= 360);
+bool opticalBlock(int hue) {
+    bool isRed = (hue >= 0 && hue <= 20) || (hue >= 340 && hue <= 360);
     bool isBlue = (hue >= 155 && hue <= 240);
     return isRed || isBlue;
 } // namespace control
