@@ -21,11 +21,12 @@ static int lcd_buttons_rising(); // LCD rising-edge helper
 static void screenTaskFn();
 } // namespace autonSelecter
 
-const char* AUTON_NAMES[] = {"LEFT_MIDDLE",     "LEFT_LONG", "LEFT_ONLY_LONG", "RIGHT_MIDDLE", "RIGHT_LONG",
-                             "RIGHT_ONLY_LONG", "AWP",       "SKILLS"};
+const char* AUTON_NAMES[] = {"LEFT_MIDDLE",          "LEFT_LONG",    "LEFT_ONLY_LONG",
+                             "LEFT_ONLY_LONG_SHORT", "RIGHT_MIDDLE", "RIGHT_LONG",
+                             "RIGHT_ONLY_LONG",      "AWP",          "SKILLS"};
 const int AUTON_COUNT = 8;
 bool auton_started = false;
-int current_auton = 7;
+int current_auton = 4;
 double auton_time = 0;
 
 void initialize() {
@@ -92,12 +93,13 @@ void autonomous() {
         case 0: LEFT_MIDDLE(); break;
         case 1: LEFT_LONG(); break;
         case 2: LEFT_ONLY_LONG(); break;
-        case 3: RIGHT_MIDDLE(); break;
-        case 4: RIGHT_LONG(); break;
-        case 5: RIGHT_ONLY_LONG(); break;
-        case 6: AWP(); break;
-        case 7: SKILLS(); break; //SKILLS();
-        
+        case 3: LEFT_ONLY_LONG_SHORT(); break;
+        case 4: RIGHT_MIDDLE(); break;
+        case 5: RIGHT_LONG(); break;
+        case 6: RIGHT_ONLY_LONG(); break;
+        case 7: AWP(); break;
+        case 8: SKILLS(); break; // SKILLS();
+
         default: break;
     }
     auton_time = (pros::millis() - start) / 1000.0;
@@ -165,7 +167,7 @@ double turnCurve = 4.9;
 double forwardCurve = 3.8;
 bool loader_on = false;
 bool parker_on = false;
-bool store_on = true;
+bool store_on = false; // close
 bool descore_on = true;
 bool isParking = false;
 bool middle_on = false;
@@ -257,13 +259,13 @@ void intakeControl() {
         }
     } else if (r2) {
         if (middle_on) {
-            if (middle_fullSpeed) {
-                scoringIntake.move_voltage(-12000); 
-                storingIntake.move_voltage(12000);
-            } else {
-                scoringIntake.move_voltage(-4400); // 12000
-                storingIntake.move_voltage(12000); // 12000
-            }
+            // if (middle_fullSpeed) {
+            scoringIntake.move_voltage(-12000);
+            storingIntake.move_voltage(12000);
+            // } else {
+            //     scoringIntake.move_voltage(-4400); // 12000
+            //     storingIntake.move_voltage(12000); // 12000
+            // }
         } else if (isParking) {
             scoringIntake.move_voltage(6000); // 12000
             storingIntake.move_voltage(6000); // 12000
@@ -290,7 +292,7 @@ void intakeControl() {
 void setUpKeyBind() {
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
         loader_on = !loader_on;
-        if (loader_on) { store_on = true; }
+        if (loader_on) { store_on = false; }
         if (middle_on) { middle_on = false; }
         storer.set_value(store_on);
         middle.set_value(middle_on);
@@ -329,9 +331,7 @@ void setUpKeyBind() {
     //     controller.rumble("-.-");
     //     isParking = !isParking;
     // }
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
-        middle_fullSpeed = !middle_fullSpeed;
-    }
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) { middle_fullSpeed = !middle_fullSpeed; }
 }
 
 void rumble() {
@@ -360,4 +360,4 @@ bool opticalBlock(int hue) {
     bool isBlue = (hue >= 155 && hue <= 240);
     return isRed || isBlue;
 } // namespace control
-}
+} // namespace control

@@ -2,6 +2,7 @@
 void LEFT_MIDDLE();
 void LEFT_LONG();
 void LEFT_ONLY_LONG();
+void LEFT_ONLY_LONG_SHORT();
 
 void RIGHT_MIDDLE();
 void RIGHT_LONG();
