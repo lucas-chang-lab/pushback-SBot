@@ -23,10 +23,10 @@ static void screenTaskFn();
 
 const char* AUTON_NAMES[] = {"LEFT_MIDDLE",          "LEFT_LONG",    "LEFT_ONLY_LONG",
                              "LEFT_ONLY_LONG_SHORT", "RIGHT_MIDDLE", "RIGHT_LONG",
-                             "RIGHT_ONLY_LONG",      "AWP",          "SKILLS"};
-const int AUTON_COUNT = 8;
+                             "RIGHT_ONLY_LONG",      "RIGHT_ONLY_LONG_SHORT",    "AWP",          "SKILLS"};
+const int AUTON_COUNT = 9;
 bool auton_started = false;
-int current_auton = 4;
+int current_auton = 7;
 double auton_time = 0;
 
 void initialize() {
@@ -97,8 +97,9 @@ void autonomous() {
         case 4: RIGHT_MIDDLE(); break;
         case 5: RIGHT_LONG(); break;
         case 6: RIGHT_ONLY_LONG(); break;
-        case 7: AWP(); break;
-        case 8: SKILLS(); break; // SKILLS();
+        case 7: RIGHT_ONLY_LONG_SHORT(); break;
+        case 8: AWP(); break;
+        case 9: SKILLS(); break; // SKILLS();
 
         default: break;
     }
