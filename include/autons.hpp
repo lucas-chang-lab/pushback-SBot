@@ -9,7 +9,8 @@ void RIGHT_LONG();
 void RIGHT_ONLY_LONG();
 void RIGHT_ONLY_LONG_SHORT();
 
-void AWP();
+void AWP_PUSH();
+void AWP_NOPUSH();
 
 void SKILLS();
 

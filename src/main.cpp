@@ -21,12 +21,12 @@ static int lcd_buttons_rising(); // LCD rising-edge helper
 static void screenTaskFn();
 } // namespace autonSelecter
 
-const char* AUTON_NAMES[] = {"LEFT_MIDDLE",          "LEFT_LONG",    "LEFT_ONLY_LONG",
-                             "LEFT_ONLY_LONG_SHORT", "RIGHT_MIDDLE", "RIGHT_LONG",
-                             "RIGHT_ONLY_LONG",      "RIGHT_ONLY_LONG_SHORT",    "AWP",          "SKILLS"};
+const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",  "LEFT_ONLY_LONG",  "LEFT_ONLY_LONG_SHORT",
+                             "RIGHT_MIDDLE", "RIGHT_LONG", "RIGHT_ONLY_LONG", "RIGHT_ONLY_LONG_SHORT",
+                             "AWP_PUSH",     "AWP_NOPUSH", "SKILLS"};
 const int AUTON_COUNT = 9;
 bool auton_started = false;
-int current_auton = 8;
+int current_auton = 10;
 double auton_time = 0;
 
 void initialize() {
@@ -98,8 +98,9 @@ void autonomous() {
         case 5: RIGHT_LONG(); break;
         case 6: RIGHT_ONLY_LONG(); break;
         case 7: RIGHT_ONLY_LONG_SHORT(); break;
-        case 8: AWP(); break;
-        case 9: SKILLS(); break; // SKILLS();
+        case 8: AWP_PUSH(); break;
+        case 9: AWP_NOPUSH(); break;
+        case 10: SKILLS(); break; // SKILLS();
 
         default: break;
     }
