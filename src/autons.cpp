@@ -242,6 +242,7 @@ void SKILLS() {
     pros::delay(1800);
     chassis.turnToHeading(90, 600, {.minSpeed = 35, .earlyExitRange = 1}, false);
     chassis.setPose(0, 0 - mmToInches(distance_left.get()), chassis.getPose().theta);
+    
     // middle again
     chassis.turnToPoint(8, -37, 800, {.minSpeed = 20, .earlyExitRange = 5});
     store2nd(true, 0);

@@ -169,6 +169,7 @@ bool store_on = true;
 bool descore_on = true;
 bool isParking = false;
 bool middle_on = false;
+bool middle_fullSpeed = false;
 
 void opcontrol() {
     // controller
@@ -256,13 +257,18 @@ void intakeControl() {
         }
     } else if (r2) {
         if (middle_on) {
-            scoringIntake.move_voltage(-3500); // 12000
-            storingIntake.move_voltage(12000); // 12000
+            if (middle_fullSpeed) {
+                scoringIntake.move_voltage(-12000); 
+                storingIntake.move_voltage(12000);
+            } else {
+                scoringIntake.move_voltage(-4400); // 12000
+                storingIntake.move_voltage(12000); // 12000
+            }
         } else if (isParking) {
             scoringIntake.move_voltage(6000); // 12000
             storingIntake.move_voltage(6000); // 12000
         } else if (!store_on) {
-            if (upperStoring.get_torque() > 0.53) { // 0.53
+            if (upperStoring.get_torque() > 0.58) { // 0.53
                 lowerStoring.move_voltage(12000);
                 upperStoring.move_voltage(0);
                 scoringIntake.move_voltage(1000);
@@ -295,6 +301,7 @@ void setUpKeyBind() {
         descore.set_value(descore_on);
     }
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+        middle_fullSpeed = false;
         if (!middle_on) {
             while (opticalBlock(frontop.get_hue()) || opticalBlock(backop.get_hue())) {
                 scoringIntake.move_voltage(-8000);
@@ -318,9 +325,12 @@ void setUpKeyBind() {
         parker_on = !parker_on;
         parker.set_value(parker_on);
     }
+    // if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+    //     controller.rumble("-.-");
+    //     isParking = !isParking;
+    // }
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
-        controller.rumble("-.-");
-        isParking = !isParking;
+        middle_fullSpeed = !middle_fullSpeed;
     }
 }
 
