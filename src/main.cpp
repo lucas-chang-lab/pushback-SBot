@@ -26,7 +26,7 @@ const char* AUTON_NAMES[] = {"LEFT_MIDDLE",          "LEFT_LONG",    "LEFT_ONLY_
                              "RIGHT_ONLY_LONG",      "RIGHT_ONLY_LONG_SHORT",    "AWP",          "SKILLS"};
 const int AUTON_COUNT = 9;
 bool auton_started = false;
-int current_auton = 7;
+int current_auton = 8;
 double auton_time = 0;
 
 void initialize() {
