@@ -5,16 +5,15 @@
 #include "pros/abstract_motor.hpp"
 #include "pros/distance.hpp"
 
-
 pros::MotorGroup storingIntake({10, -2}, pros::MotorGearset::blue);
 pros::Motor scoringIntake(-1, pros::MotorGearset::blue);
 pros::Motor upperStoring(10, pros::MotorGearset::blue);
 pros::Motor lowerStoring(-2, pros::MotorGearset::blue);
 pros::adi::DigitalOut loader('C');
 pros::adi::DigitalOut middle('A');
-pros::adi::DigitalOut parker('E');
+pros::adi::DigitalOut parker('D');
 pros::adi::DigitalOut storer('B');
-pros::adi::DigitalOut descore('D');
+pros::adi::DigitalOut descore('E');
 pros::MotorGroup leftMotors({-11, 12, -13}, pros::MotorGearset::blue);
 pros::MotorGroup rightMotors({-18, 19, 20}, pros::MotorGearset::blue);
 

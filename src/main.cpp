@@ -3,6 +3,7 @@
 #include "autons.hpp"
 #include "globals.hpp"
 #include "pros/abstract_motor.hpp"
+#include "pros/misc.h"
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -241,8 +242,8 @@ void botDrive() {
     // double driveR_cmd = driveR_pct * 1.27;
     // leftMotors.move(driveL_cmd);
     // rightMotors.move(driveR_cmd);
-    int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-    int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+    int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y)) * 0.87;
+    int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)) * 0.87;
     chassis.arcade(leftY, rightX, false, 0.4);
     pros::delay(25);
 }
@@ -256,14 +257,14 @@ void intakeControl() {
             scoringIntake.move_voltage(-6000);
             storingIntake.move_voltage(-6000);
         } else {
-            scoringIntake.move_voltage(-12000);
-            storingIntake.move_voltage(-12000);
+            scoringIntake.move_voltage(-8000);
+            storingIntake.move_voltage(-5500);
         }
     } else if (r2) {
         if (middle_on) {
             // if (middle_fullSpeed) {
-            scoringIntake.move_voltage(-12000);
-            storingIntake.move_voltage(12000);
+            scoringIntake.move_voltage(-3000);
+            storingIntake.move_voltage(10000);
             // } else {
             //     scoringIntake.move_voltage(-4400); // 12000
             //     storingIntake.move_voltage(12000); // 12000
@@ -301,23 +302,42 @@ void setUpKeyBind() {
         loader.set_value(loader_on);
     }
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
-        descore_on = !descore_on;
-        descore.set_value(descore_on);
+        // descore_on = !descore_on;
+        descore.set_value(1);
     }
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+        // descore_on = !descore_on;
+        descore.set_value(0);
+    } else {
+        descore.set_value(1);
+    }
+
+    // if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) { descore.set_value(0);
+    // } else {
+    //     descore.set_value(1);
+    // }
+
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
         middle_fullSpeed = false;
         if (!middle_on) {
+            loader.set_value(1);
             while (opticalBlock(frontop.get_hue()) || opticalBlock(backop.get_hue())) {
-                scoringIntake.move_voltage(-8000);
-                storingIntake.move_voltage(-6500);
+                scoringIntake.move_voltage(-7500);
+                storingIntake.move_voltage(-6000);
                 pros::delay(5);
             }
         }
-        pros::delay(100);
+        pros::delay(50);
+        loader.set_value(0);
         middle_on = !middle_on;
         store_on = true;
         storer.set_value(store_on);
         middle.set_value(middle_on);
+        scoringIntake.move_voltage(0);
+        storingIntake.move_voltage(0);
+
+        pros::delay(100);
+        loader.set_value(0);
     }
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
         store_on = !store_on;
