@@ -27,7 +27,7 @@ const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",  "LEFT_ONLY_LONG",  "L
                              "AWP_PUSH",     "AWP_NOPUSH", "SKILLS"};
 const int AUTON_COUNT = 9;
 bool auton_started = false;
-int current_auton = 10;
+int current_auton = 9;
 double auton_time = 0;
 
 void initialize() {
@@ -89,6 +89,7 @@ void autonomous() {
     auton_started = true;
     auton_time = 0;
     uint32_t start = pros::millis();
+    descore.set_value(1);
     switch (current_auton) {
         // switch to ELIMRIGHT and ELIMLEFT during elim
         case 0: LEFT_MIDDLE(); break;

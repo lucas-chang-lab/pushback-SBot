@@ -276,7 +276,7 @@ void AWP_PUSH() {
     pros::delay(1300);
     pros::Task([=] {
         scoringIntake.move_voltage(-6000);
-        pros::delay(300);
+        pros::delay(1000);
         storing(true, 0);
     });
 
@@ -303,16 +303,16 @@ void AWP_NOPUSH() {
     chassis.moveToPoint(38, 0, 1300, {.forwards = false, .maxSpeed = 100, .earlyExitRange = 0.3});
     loaderToggle(true, 800);
     chassis.turnToHeading(180, 600);
-    chassis.moveToPose(40.9, -33, 180, 900,
+    chassis.moveToPose(41.45, -33, 180, 900,
                        {.horizontalDrift = 4, .maxSpeed = 40, .minSpeed = 20, .earlyExitRange = 0.2});
 
     // score long
-    chassis.moveToPose(40.9, 24, 180, 1000,
+    chassis.moveToPose(41.45, 24, 180, 1000,
                        {.forwards = false, .horizontalDrift = 4, .maxSpeed = 100, .earlyExitRange = 0.3}, false);
     score3rdStage(true, 0);
     loaderToggle(false, 1100);
     pros::delay(1000);
-    score3rdStage(false, 0);
+    score3rdStage(false, 300);
 
     // middle ball 1
     chassis.moveToPoint(40.9, 15, 700, {.maxSpeed = 100, .earlyExitRange = 1});
@@ -324,8 +324,8 @@ void AWP_NOPUSH() {
     loaderToggle(true, 800);
 
     // score middle
-    chassis.turnToHeading(-133, 400);
-    chassis.moveToPose(-14.5, 38.5, -133, 1700,
+    chassis.turnToPoint(-14.3, 38.1, 400,{.forwards = false});
+    chassis.moveToPose(-14.3, 38.1, -133, 1700,
                        {.forwards = false, .horizontalDrift = 4, .lead = 0.2, .maxSpeed = 127, .minSpeed = 10});
     scoringIntake.move_voltage(-12000);
     pros::delay(80);
@@ -334,7 +334,7 @@ void AWP_NOPUSH() {
     pros::delay(1300);
     pros::Task([=] {
         scoringIntake.move_voltage(-6000);
-        pros::delay(300);
+        pros::delay(1000);
         storing(true, 0);
     });
 
@@ -530,8 +530,8 @@ void score3rdStage(bool state, int waitTime) {
 
 void reverse(bool state, int waitTime) {
     pros::Task([=] {
-        lowerStoring.set_brake_mode(pros::MotorBrake::coast);
         pros::delay(waitTime);
+        lowerStoring.set_brake_mode(pros::MotorBrake::coast);
         while (opticalBlock(backop.get_hue()) || opticalBlock(frontop.get_hue())) {
             scoringIntake.move_voltage(-8000);
             storingIntake.move_voltage(-6500);
@@ -560,7 +560,7 @@ void score2ndStage(bool state, int waitTime) {
         if (state) storerToggle(true, 0);
         lowerStoring.move_voltage(state ? 4300 : 0);
         upperStoring.move_voltage(state ? 12000 : 0);
-        scoringIntake.move_voltage(state ? -4500 : 0);
+        scoringIntake.move_voltage(state ? -4000 : 0);
         pros::delay(500);
         scoringIntake.move_voltage(state ? -7500 : 0);
     });
