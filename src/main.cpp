@@ -25,9 +25,9 @@ static void screenTaskFn();
 const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",  "LEFT_ONLY_LONG",  "LEFT_ONLY_LONG_SHORT",
                              "RIGHT_MIDDLE", "RIGHT_LONG", "RIGHT_ONLY_LONG", "RIGHT_ONLY_LONG_SHORT",
                              "AWP_PUSH",     "AWP_NOPUSH", "SKILLS"};
-const int AUTON_COUNT = 9;
+const int AUTON_COUNT = 11;
 bool auton_started = false;
-int current_auton = 9;
+int current_auton = 7;
 double auton_time = 0;
 
 void initialize() {
@@ -258,7 +258,7 @@ void intakeControl() {
             scoringIntake.move_voltage(-6000);
             storingIntake.move_voltage(-6000);
         } else {
-            scoringIntake.move_voltage(-8000);
+            scoringIntake.move_voltage(-6000);
             storingIntake.move_voltage(-5500);
         }
     } else if (r2) {
@@ -303,20 +303,9 @@ void setUpKeyBind() {
         loader.set_value(loader_on);
     }
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
-        // descore_on = !descore_on;
-        descore.set_value(1);
+        descore_on = !descore_on;
+        descore.set_value(descore_on);
     }
-    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-        // descore_on = !descore_on;
-        descore.set_value(0);
-    } else {
-        descore.set_value(1);
-    }
-
-    // if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) { descore.set_value(0);
-    // } else {
-    //     descore.set_value(1);
-    // }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
         middle_fullSpeed = false;
