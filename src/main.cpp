@@ -249,8 +249,9 @@ void botDrive() {
     // double driveR_cmd = driveR_pct * 1.27;
     // leftMotors.move(driveL_cmd);
     // rightMotors.move(driveR_cmd);
-    int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y)) * 0.87;
-    int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)) * 0.87;
+    int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y)) * 1.;
+    int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)) * 1;
+    // skills is 0.87
     chassis.arcade(leftY, rightX, false, 0.4);
     pros::delay(25);
 }
@@ -264,18 +265,18 @@ void intakeControl() {
             scoringIntake.move_voltage(-6000);
             storingIntake.move_voltage(-6000);
         } else {
-            scoringIntake.move_voltage(-6000);
-            storingIntake.move_voltage(-5500);
+            scoringIntake.move_voltage(-12000);
+            storingIntake.move_voltage(-12000);
+            // scoringIntake.move_voltage(-6000);
+            // storingIntake.move_voltage(-5500);
         }
     } else if (r2) {
         if (middle_on) {
-            // if (middle_fullSpeed) {
-            scoringIntake.move_voltage(-3000);
-            storingIntake.move_voltage(10000);
-            // } else {
-            //     scoringIntake.move_voltage(-4400); // 12000
-            //     storingIntake.move_voltage(12000); // 12000
-            // }
+            // scoringIntake.move_voltage(-3000);
+            // storingIntake.move_voltage(10000);
+             scoringIntake.move_voltage(-12000);
+            storingIntake.move_voltage(12000);
+
         } else if (isParking) {
             scoringIntake.move_voltage(6000); // 12000
             storingIntake.move_voltage(6000); // 12000
