@@ -107,7 +107,7 @@ void autonomous() {
         case 7: RIGHT_ONLY_LONG_SHORT(); break;
         case 8: AWP_PUSH(); break;
         case 9: AWP_NOPUSH(); break;
-        case 10: TEST(); break; // SKILLS();
+        case 10: SKILLS(); break; // SKILLS();
 
         default: break;
     }
