@@ -27,7 +27,7 @@ const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",  "LEFT_ONLY_LONG",  "L
                              "AWP_PUSH",     "AWP_NOPUSH", "SKILLS"};
 const int AUTON_COUNT = 11;
 bool auton_started = false;
-int current_auton = 8;
+int current_auton = 5;
 double auton_time = 0;
 
 void initialize() {
@@ -51,10 +51,15 @@ void initialize() {
             pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
             pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
             pros::lcd::print(4, "auto idx = %d ", current_auton);
+            // // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
+            // pros::lcd::print(5, "torque %f", upperStoring.get_torque());
             // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
-            pros::lcd::print(5, "torque %f", upperStoring.get_torque());
-            // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
-            pros::lcd::print(6, "Distance: %d", distance_front.get());
+            // pros::lcd::print(6, "Distance: %d", distance_front.get());
+            // pros::lcd::print(6, "Back Proximity: %d", backop.get_proximity());
+            pros::lcd::print(6, "LOWER: %f", lowerStoring.get_temperature());
+            pros::lcd::print(7, "UPPER: %f", upperStoring.get_temperature());
+            pros::lcd::print(5, "SCORING: %f", scoringIntake.get_temperature());
+            
 
             // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
             //  log position telemetry
@@ -192,6 +197,7 @@ void opcontrol() {
     pros::Task([=] {
         while (true) {
             printf("IMU pitch: %.2f\n", imu.get_pitch());
+            
             pros::delay(50);
         }
     });
