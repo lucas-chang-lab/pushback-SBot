@@ -50,13 +50,13 @@ void initialize() {
             pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
             pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
             pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
-            pros::lcd::print(4, "auto idx = %d ", current_auton);
+            // pros::lcd::print(4, "auto idx = %d ", current_auton);
             // // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
             // pros::lcd::print(5, "torque %f", upperStoring.get_torque());
             // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
-            // pros::lcd::print(6, "Distance: %d", distance_front.get());
+            pros::lcd::print(6, "Distance: %d", distance_left.get());
             // pros::lcd::print(6, "Back Proximity: %d", backop.get_proximity());
-            pros::lcd::print(6, "LOWER: %f", lowerStoring.get_temperature());
+            // pros::lcd::print(6, "LOWER: %f", lowerStoring.get_temperature());
             pros::lcd::print(7, "UPPER: %f", upperStoring.get_temperature());
             pros::lcd::print(5, "SCORING: %f", scoringIntake.get_temperature());
             
@@ -315,11 +315,12 @@ void setUpKeyBind() {
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
         middle_fullSpeed = false;
+    
         if (!middle_on) {
             loader.set_value(1);
-            while (opticalBlock(frontop.get_hue()) || opticalBlock(backop.get_hue())) {
-                scoringIntake.move_voltage(-7500);
-                storingIntake.move_voltage(-6000);
+            while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue())) || ((frontop.get_proximity() > 200) && opticalBlock(frontop.get_hue()))) {
+                scoringIntake.move_voltage(-12000);
+                storingIntake.move_voltage(-12000);
                 pros::delay(5);
             }
         }
