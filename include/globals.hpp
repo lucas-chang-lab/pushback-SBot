@@ -18,5 +18,6 @@ extern pros::Distance distance_front;
 extern pros::Distance distance_left;
 extern pros::Optical backop;
 extern pros::Optical frontop;
+extern pros::Optical mid;
 
 extern lemlib::Chassis chassis;

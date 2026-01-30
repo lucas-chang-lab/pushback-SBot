@@ -14,6 +14,7 @@ pros::adi::DigitalOut middle('A');
 pros::adi::DigitalOut parker('D');
 pros::adi::DigitalOut storer('B');
 pros::adi::DigitalOut descore('E');
+
 pros::MotorGroup leftMotors({-11, 12, -13}, pros::MotorGearset::blue);
 pros::MotorGroup rightMotors({-18, 19, 20}, pros::MotorGearset::blue);
 
@@ -27,6 +28,7 @@ pros::Distance distance_front(4);
 pros::Distance distance_left(5);
 pros::Optical backop(7);
 pros::Optical frontop(14);
+pros::Optical mid(15);
 
 // tracking wheels
 // horizontal tracking wheel encoder. Rotation sensor, port 20, not reversed

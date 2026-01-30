@@ -59,7 +59,6 @@ void initialize() {
     //         // pros::lcd::print(6, "LOWER: %f", lowerStoring.get_temperature());
     //         pros::lcd::print(7, "UPPER: %f", upperStoring.get_temperature());
     //         pros::lcd::print(5, "SCORING: %f", scoringIntake.get_temperature());
-            
 
     //         // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
     //         //  log position telemetry
@@ -69,17 +68,16 @@ void initialize() {
     //     }
     // });
 
-    static pros::Task screenTask([]() {
-         autonSelecter::screenTaskFn();
-    }
-    ,"screenTask");
+    static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
 
-    pros::Task([]() {
-        while (true) {
-            controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
-            pros::delay(100);
-        }
-    },"idleTask");
+    pros::Task(
+        []() {
+            while (true) {
+                controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
+                pros::delay(100);
+            }
+        },
+        "idleTask");
 }
 
 void disabled() {}
@@ -181,6 +179,8 @@ bool descore_on = true;
 bool isParking = false;
 bool middle_on = false;
 bool middle_fullSpeed = false;
+bool midstuck = false;
+bool mid_on = false;
 
 void opcontrol() {
     // controller
@@ -192,13 +192,17 @@ void opcontrol() {
     //  QUAL_RIGHT();
     //  pros::delay(3000);
     //  AWP();
-    pros::delay(1000);
-
     pros::Task([=] {
         while (true) {
             printf("IMU pitch: %.2f\n", imu.get_pitch());
-            
-            pros::delay(50);
+            while ((mid.get_proximity() > 200 && control::opticalBlock(mid.get_hue())) && mid_on == false) {
+                scoringIntake.move_voltage(-12000);
+                midstuck = true;
+
+                pros::delay(5);
+            }
+            midstuck = false;
+            pros::delay(1);
         }
     });
     while (true) {
@@ -274,13 +278,13 @@ void intakeControl() {
         if (middle_on) {
             // scoringIntake.move_voltage(-3000);
             // storingIntake.move_voltage(10000);
-             scoringIntake.move_voltage(-12000);
+            scoringIntake.move_voltage(-12000);
             storingIntake.move_voltage(12000);
 
         } else if (isParking) {
             scoringIntake.move_voltage(6000); // 12000
             storingIntake.move_voltage(6000); // 12000
-        } else if (!store_on) {
+        } else if (!store_on && midstuck == false) {
             if (upperStoring.get_torque() > 0.58) { // 0.53
                 lowerStoring.move_voltage(12000);
                 upperStoring.move_voltage(0);
@@ -290,9 +294,12 @@ void intakeControl() {
                 scoringIntake.move_voltage(2000);
                 storingIntake.move_voltage(12000);
             }
-        } else {
+        } else if (midstuck == false) {
             scoringIntake.move_voltage(12000); // 7000
             storingIntake.move_voltage(12000); // 10800
+        } else {
+            scoringIntake.move_voltage(0); // 7000
+            storingIntake.move_voltage(0);
         }
     } else {
         scoringIntake.move_voltage(0);
@@ -316,10 +323,12 @@ void setUpKeyBind() {
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
         middle_fullSpeed = false;
-    
+        mid_on = !mid_on;
+
         if (!middle_on) {
             loader.set_value(1);
-            while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue())) || ((frontop.get_proximity() > 200) && opticalBlock(frontop.get_hue()))) {
+            while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue())) ||
+                   ((frontop.get_proximity() > 200) && opticalBlock(frontop.get_hue()))) {
                 scoringIntake.move_voltage(-12000);
                 storingIntake.move_voltage(-12000);
                 pros::delay(5);
