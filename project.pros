@@ -592,8 +592,8 @@
       }
     },
     "upload_options": {
-      "slot": 2,
-      "icon": "power"
+      "slot": 1,
+      "icon": "planet"
     },
     "use_early_access": false
   }

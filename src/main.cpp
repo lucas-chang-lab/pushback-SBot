@@ -68,16 +68,16 @@ void initialize() {
     //     }
     // });
 
-    static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
+    // static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
 
-    pros::Task(
-        []() {
-            while (true) {
-                controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
-                pros::delay(100);
-            }
-        },
-        "idleTask");
+    // pros::Task(
+    //     []() {
+    //         while (true) {
+    //             controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
+    //             pros::delay(100);
+    //         }
+    //     },
+    //     "idleTask");
 }
 
 void disabled() {}
@@ -187,11 +187,7 @@ void opcontrol() {
     // loop to continuously update motors
     control::preauton();
     control::rumble();
-    // descore.set_value(descore_on);
-    //  QUAL_LEFT();
-    //  QUAL_RIGHT();
-    //  pros::delay(3000);
-    //  AWP();
+  
     pros::Task([=] {
         while (true) {
             printf("IMU pitch: %.2f\n", imu.get_pitch());
