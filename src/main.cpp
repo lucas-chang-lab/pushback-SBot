@@ -4,6 +4,7 @@
 #include "globals.hpp"
 #include "pros/abstract_motor.hpp"
 #include "pros/misc.h"
+#include "pros/rtos.hpp"
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -27,7 +28,7 @@ const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",  "LEFT_ONLY_LONG",  "L
                              "AWP_PUSH",     "AWP_NOPUSH", "SKILLS"};
 const int AUTON_COUNT = 11;
 bool auton_started = false;
-int current_auton = 10;
+int current_auton = 8;
 double auton_time = 0;
 
 void initialize() {
@@ -322,13 +323,15 @@ void setUpKeyBind() {
         mid_on = !mid_on;
 
         if (!middle_on) {
-            loader.set_value(1);
-            while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue())) ||
+            pros::Task([=] {
+               while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue())) ||
                    ((frontop.get_proximity() > 200) && opticalBlock(frontop.get_hue()))) {
                 scoringIntake.move_voltage(-12000);
                 storingIntake.move_voltage(-12000);
                 pros::delay(5);
             }
+            });
+    
         }
         pros::delay(50);
         loader.set_value(0);
