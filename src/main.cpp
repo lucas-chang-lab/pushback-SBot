@@ -44,42 +44,42 @@ void initialize() {
     // works, refer to the fmtlib docs
 
     // thread to for brain screen and position logging
-    pros::Task screenTask([&]() {
-        while (true) {
-            // print robot location to the brain screen
-            pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
-            pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
-            pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
-            // pros::lcd::print(4, "auto idx = %d ", current_auton);
-            // // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
-            // pros::lcd::print(5, "torque %f", upperStoring.get_torque());
-            // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
-            pros::lcd::print(6, "Distance: %d", distance_left.get());
-            // pros::lcd::print(6, "Back Proximity: %d", backop.get_proximity());
-            // pros::lcd::print(6, "LOWER: %f", lowerStoring.get_temperature());
-            pros::lcd::print(7, "UPPER: %f", upperStoring.get_temperature());
-            pros::lcd::print(5, "SCORING: %f", scoringIntake.get_temperature());
+    // pros::Task screenTask([&]() {
+    //     while (true) {
+    //         // print robot location to the brain screen
+    //         pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
+    //         pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
+    //         pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
+    //         // pros::lcd::print(4, "auto idx = %d ", current_auton);
+    //         // // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
+    //         // pros::lcd::print(5, "torque %f", upperStoring.get_torque());
+    //         // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
+    //         pros::lcd::print(6, "Distance: %d", distance_left.get());
+    //         // pros::lcd::print(6, "Back Proximity: %d", backop.get_proximity());
+    //         // pros::lcd::print(6, "LOWER: %f", lowerStoring.get_temperature());
+    //         pros::lcd::print(7, "UPPER: %f", upperStoring.get_temperature());
+    //         pros::lcd::print(5, "SCORING: %f", scoringIntake.get_temperature());
             
 
-            // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
-            //  log position telemetry
-            lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
-            // delay to save resources
-            pros::delay(50);
-        }
-    });
-
-    // static pros::Task screenTask([]() {
-    //      autonSelecter::screenTaskFn();
-    // }
-    // ,"screenTask");
-
-    // pros::Task([]() {
-    //     while (true) {
-    //         controller.print(0, 0, "%s, %2f", AUTON_NAMES[current_auton], chassis.getPose().theta);
-    //         pros::delay(100);
+    //         // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
+    //         //  log position telemetry
+    //         lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
+    //         // delay to save resources
+    //         pros::delay(50);
     //     }
-    // },"idleTask");
+    // });
+
+    static pros::Task screenTask([]() {
+         autonSelecter::screenTaskFn();
+    }
+    ,"screenTask");
+
+    pros::Task([]() {
+        while (true) {
+            controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
+            pros::delay(100);
+        }
+    },"idleTask");
 }
 
 void disabled() {}
