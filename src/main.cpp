@@ -28,7 +28,7 @@ const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",  "LEFT_ONLY_LONG",  "L
                              "AWP_PUSH",     "AWP_NOPUSH", "SKILLS"};
 const int AUTON_COUNT = 11;
 bool auton_started = false;
-int current_auton = 8;
+int current_auton = 10;
 double auton_time = 0;
 
 void initialize() {
@@ -188,6 +188,7 @@ void opcontrol() {
     // loop to continuously update motors
     control::preauton();
     control::rumble();
+    descore.set_value(true);
   
     pros::Task([=] {
         while (true) {
@@ -250,8 +251,8 @@ void botDrive() {
     // double driveR_cmd = driveR_pct * 1.27;
     // leftMotors.move(driveL_cmd);
     // rightMotors.move(driveR_cmd);
-    int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y)) * 1.;
-    int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)) * 1;
+    int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y)) * 0.87;
+    int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)) * 0.87;
     // skills is 0.87
     chassis.arcade(leftY, rightX, false, 0.4);
     pros::delay(25);
@@ -275,8 +276,8 @@ void intakeControl() {
         if (middle_on) {
             // scoringIntake.move_voltage(-3000);
             // storingIntake.move_voltage(10000);
-            scoringIntake.move_voltage(-12000);
-            storingIntake.move_voltage(12000);
+            scoringIntake.move_voltage(-6000);
+            storingIntake.move_voltage(9000);
 
         } else if (isParking) {
             scoringIntake.move_voltage(6000); // 12000
@@ -317,10 +318,30 @@ void setUpKeyBind() {
         descore_on = !descore_on;
         descore.set_value(descore_on);
     }
+    if(controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)){
+        storer.set_value(false);
+        scoringIntake.move_voltage(12000);
+        storingIntake.move(12000);
+        while (imu.get_pitch() > -0.15) {
+            rightMotors.move(78);
+            leftMotors.move(68);
+        }
+        pros::delay(50);
+        rightMotors.move(0);
+        leftMotors.move(0);
+        pros::delay(200);
+        rightMotors.move(70);
+        leftMotors.move(60);
+        pros::delay(2300);
+        rightMotors.move_voltage(0);
+        leftMotors.move_voltage(0);
+
+    }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
         middle_fullSpeed = false;
         mid_on = !mid_on;
+        loader.set_value(1);
 
         if (!middle_on) {
             pros::Task([=] {
@@ -334,7 +355,6 @@ void setUpKeyBind() {
     
         }
         pros::delay(50);
-        loader.set_value(0);
         middle_on = !middle_on;
         store_on = true;
         storer.set_value(store_on);
