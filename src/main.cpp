@@ -251,10 +251,10 @@ void botDrive() {
     // double driveR_cmd = driveR_pct * 1.27;
     // leftMotors.move(driveL_cmd);
     // rightMotors.move(driveR_cmd);
-    int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y)) * 0.87;
-    int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)) * 0.87;
+    int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y)) * 1;
+    int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)) * 1;
     // skills is 0.87
-    chassis.arcade(leftY, rightX, false, 0.4);
+    chassis.arcade(leftY, rightX, false, 0.5);
     pros::delay(25);
 }
 
@@ -385,9 +385,9 @@ void setUpKeyBind() {
 void rumble() {
     pros::Task([=] {
         while (true) {
-            if ((!middle_on && !store_on) || middle_on) {
+            if ((!middle_on && store_on) || middle_on) {
                 controller.rumble(".");
-                pros::delay(500);
+                pros::delay(5);
             } else {
                 controller.rumble(" ");
                 pros::delay(2000);
