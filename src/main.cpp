@@ -23,12 +23,12 @@ static int lcd_buttons_rising(); // LCD rising-edge helper
 static void screenTaskFn();
 } // namespace autonSelecter
 
-const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",  "LEFT_ONLY_LONG",  "LEFT_ONLY_LONG_SHORT",
-                             "RIGHT_MIDDLE", "RIGHT_LONG", "RIGHT_ONLY_LONG", "RIGHT_ONLY_LONG_SHORT",
-                             "AWP_PUSH",     "AWP_NOPUSH", "SKILLS"};
-const int AUTON_COUNT = 11;
+const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",       "LEFT_ONLY_LONG",        "LEFT_ONLY_LONG_SHORT",
+                             "RIGHT_MIDDLE", "RIGHT_ONLY_LONG", "RIGHT_ONLY_LONG_SHORT", "AWP_PUSH",
+                             "AWP_NOPUSH",   "SKILLS"};
+const int AUTON_COUNT = 10;
 bool auton_started = false;
-int current_auton = 10;
+int current_auton = 9;
 double auton_time = 0;
 
 void initialize() {
@@ -101,12 +101,11 @@ void autonomous() {
         case 2: LEFT_ONLY_LONG(); break;
         case 3: LEFT_ONLY_LONG_SHORT(); break;
         case 4: RIGHT_MIDDLE(); break;
-        case 5: RIGHT_LONG(); break;
-        case 6: RIGHT_ONLY_LONG(); break;
-        case 7: RIGHT_ONLY_LONG_SHORT(); break;
-        case 8: AWP_PUSH(); break;
-        case 9: AWP_NOPUSH(); break;
-        case 10: SKILLS(); break; // SKILLS();
+        case 5: RIGHT_ONLY_LONG(); break;
+        case 6: RIGHT_ONLY_LONG_SHORT(); break;
+        case 7: AWP_PUSH(); break;
+        case 8: AWP_NOPUSH(); break;
+        case 9: SKILLS(); break; // SKILLS();
 
         default: break;
     }
@@ -189,7 +188,7 @@ void opcontrol() {
     control::preauton();
     control::rumble();
     descore.set_value(true);
-  
+
     pros::Task([=] {
         while (true) {
             printf("IMU pitch: %.2f\n", imu.get_pitch());
@@ -318,7 +317,7 @@ void setUpKeyBind() {
         descore_on = !descore_on;
         descore.set_value(descore_on);
     }
-    if(controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)){
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
         storer.set_value(false);
         scoringIntake.move_voltage(12000);
         storingIntake.move(12000);
@@ -335,7 +334,6 @@ void setUpKeyBind() {
         pros::delay(2300);
         rightMotors.move_voltage(0);
         leftMotors.move_voltage(0);
-
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
@@ -345,14 +343,13 @@ void setUpKeyBind() {
 
         if (!middle_on) {
             pros::Task([=] {
-               while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue())) ||
-                   ((frontop.get_proximity() > 200) && opticalBlock(frontop.get_hue()))) {
-                scoringIntake.move_voltage(-12000);
-                storingIntake.move_voltage(-12000);
-                pros::delay(5);
-            }
+                while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue())) ||
+                       ((frontop.get_proximity() > 200) && opticalBlock(frontop.get_hue()))) {
+                    scoringIntake.move_voltage(-12000);
+                    storingIntake.move_voltage(-12000);
+                    pros::delay(5);
+                }
             });
-    
         }
         pros::delay(50);
         middle_on = !middle_on;

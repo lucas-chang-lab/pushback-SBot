@@ -5,7 +5,6 @@ void LEFT_ONLY_LONG();
 void LEFT_ONLY_LONG_SHORT();
 
 void RIGHT_MIDDLE();
-void RIGHT_LONG();
 void RIGHT_ONLY_LONG();
 void RIGHT_ONLY_LONG_SHORT();
 
