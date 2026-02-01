@@ -2,6 +2,7 @@
 #include "lemlib/api.hpp"
 #include "autons.hpp"
 #include "globals.hpp"
+#include "lemlib/timer.hpp"
 #include "pros/abstract_motor.hpp"
 #include "pros/misc.h"
 #include "pros/rtos.hpp"
@@ -180,7 +181,6 @@ bool isParking = false;
 bool middle_on = false;
 bool middle_fullSpeed = false;
 bool midstuck = false;
-bool mid_on = false;
 
 void opcontrol() {
     // controller
@@ -192,7 +192,7 @@ void opcontrol() {
     pros::Task([=] {
         while (true) {
             printf("IMU pitch: %.2f\n", imu.get_pitch());
-            while ((mid.get_proximity() > 200 && control::opticalBlock(mid.get_hue())) && mid_on == false) {
+            while ((mid.get_proximity() > 200 && control::opticalBlock(mid.get_hue())) && middle_on == false) {
                 scoringIntake.move_voltage(-12000);
                 midstuck = true;
 
@@ -338,12 +338,12 @@ void setUpKeyBind() {
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
         middle_fullSpeed = false;
-        mid_on = !mid_on;
-        loader.set_value(1);
 
         if (!middle_on) {
+            loader.set_value(1);
             pros::Task([=] {
-                while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue())) ||
+                lemlib::Timer astrodom(1000);
+                while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue()) && !astrodom.isDone()) ||
                        ((frontop.get_proximity() > 200) && opticalBlock(frontop.get_hue()))) {
                     scoringIntake.move_voltage(-12000);
                     storingIntake.move_voltage(-12000);
