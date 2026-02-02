@@ -29,7 +29,7 @@ const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",       "LEFT_ONLY_LONG"
                              "AWP_NOPUSH",   "SKILLS"};
 const int AUTON_COUNT = 10;
 bool auton_started = false;
-int current_auton = 9;
+int current_auton = 6;
 double auton_time = 0;
 
 void initialize() {
@@ -317,24 +317,24 @@ void setUpKeyBind() {
         descore_on = !descore_on;
         descore.set_value(descore_on);
     }
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
-        storer.set_value(false);
-        scoringIntake.move_voltage(12000);
-        storingIntake.move(12000);
-        while (imu.get_pitch() > -0.15) {
-            rightMotors.move(78);
-            leftMotors.move(68);
-        }
-        pros::delay(50);
-        rightMotors.move(0);
-        leftMotors.move(0);
-        pros::delay(200);
-        rightMotors.move(70);
-        leftMotors.move(60);
-        pros::delay(2300);
-        rightMotors.move_voltage(0);
-        leftMotors.move_voltage(0);
-    }
+    // if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+    //     storer.set_value(false);
+    //     scoringIntake.move_voltage(12000);
+    //     storingIntake.move(12000);
+    //     while (imu.get_pitch() > -0.15) {
+    //         rightMotors.move(78);
+    //         leftMotors.move(68);
+    //     }
+    //     pros::delay(50);
+    //     rightMotors.move(0);
+    //     leftMotors.move(0);
+    //     pros::delay(200);
+    //     rightMotors.move(70);
+    //     leftMotors.move(60);
+    //     pros::delay(2300);
+    //     rightMotors.move_voltage(0);
+    //     leftMotors.move_voltage(0);
+    // }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
         middle_fullSpeed = false;

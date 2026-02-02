@@ -35,23 +35,23 @@ void stuck(bool state);
 
 void LEFT_MIDDLE() {
     chassis.setPose(0, 0, -14);
-    loaderToggle(true, 400);
+    loaderToggle(true, 180);
     storing(true, 0);
-    chassis.moveToPoint(-5.65, 27.5, 1500, {.maxSpeed = 110, .earlyExitRange = 0.2});
-    chassis.turnToPoint(7.1, 37.5, 800, {.forwards = false, .minSpeed = 20});
-    chassis.moveToPose(7.1, 37.5, -131.3, 2000, {.forwards = false, .earlyExitRange = 0.2}, false);
-    score2ndStage2(true, 0);
-    pros::delay(2500);
-    chassis.moveToPoint(-31.5, 2.2, 2600, {.maxSpeed = 100, .earlyExitRange = 0.2}, false);
+    chassis.moveToPoint(-5.65, 27.5, 1500, {.maxSpeed = 100, .earlyExitRange = 0.2});
+    chassis.turnToPoint(7.2, 37.6, 800, {.forwards = false, .minSpeed = 20},false);
+    score2ndStage2(true, 500);
+    chassis.moveToPose(7.2, 37.6, -131.3, 2000, {.forwards = false, .earlyExitRange = 0.2});
+    pros::delay(2400);
+    chassis.moveToPoint(-30, 2.2, 2600, {.maxSpeed = 100, .earlyExitRange = 0.2}, false);
     chassis.turnToHeading(180, 600, {}, false);
     storing(true, 0);
-    chassis.moveToPoint(-31.5, -22, 900, {.maxSpeed = 50});
+    chassis.moveToPoint(-30, -22, 890, {.maxSpeed = 45});
     chassis.waitUntilDone();
-    chassis.moveToPoint(-31.5, 26, 2000, {.forwards = false, .maxSpeed = 65});
+    chassis.moveToPoint(-30, 26, 2000, {.forwards = false, .maxSpeed = 65});
     score3rdStage(true, 1400);
     pros::delay(2100);
     descoreToggle(false, 0);
-    chassis.moveToPoint(-31.5, 12, 1000);
+    chassis.moveToPoint(-30, 12, 1000);
     loaderToggle(false, 0);
     score3rdStage(false, 0);
     chassis.moveToPose(-16.9, 43.9, 180, 1600, {.forwards = false, .lead = 0.63, .earlyExitRange = 0.3}, false);
@@ -71,9 +71,9 @@ void LEFT_MIDDLE() {
 
 void LEFT_LONG() {
     chassis.setPose(0, 0, -14);
-    loaderToggle(true, 200);
+    loaderToggle(true, 180);
     storing(true, 0);
-    chassis.moveToPoint(-5.65, 27.5, 1200, {.maxSpeed = 110, .earlyExitRange = 0.2});
+    chassis.moveToPoint(-5.65, 27.5, 1200, {.maxSpeed = 100, .earlyExitRange = 0.2});
     chassis.turnToPoint(-30, 13, 650, {.forwards = false, .earlyExitRange = 0.2});
     chassis.moveToPoint(-30, 13, 1200, {.forwards = false, .minSpeed = 10, .earlyExitRange = 1});
     chassis.turnToPoint(-30, 36, 650, {.forwards = false}, false);
@@ -81,7 +81,7 @@ void LEFT_LONG() {
     chassis.moveToPoint(-30, 36, 1000, {.forwards = false, .maxSpeed = 80}, false);
     pros::delay(550);
     storing(true, 300);
-    chassis.moveToPoint(-30, -20, 1650, {.maxSpeed = 50}, false);
+    chassis.moveToPoint(-30, -20, 1650, {.maxSpeed = 45}, false);
     chassis.moveToPoint(-30, 8, 1000, {.forwards = false, .maxSpeed = 60}, false);
     chassis.turnToPoint(9.1, 45.5, 650, {.forwards = false, .maxSpeed = 80, .earlyExitRange = 0.2}, false);
     // reverse(true, 1780);
@@ -106,13 +106,13 @@ void LEFT_LONG() {
 
 void LEFT_ONLY_LONG() {
     chassis.setPose(0, 0, -14);
-    loaderToggle(true, 200);
+    loaderToggle(true, 180);
     storing(true, 0);
-    chassis.moveToPoint(-5.65, 27.5, 1500, {.maxSpeed = 80, .earlyExitRange = 0.2});
+    chassis.moveToPoint(-5.65, 27.5, 1500, {.maxSpeed = 100, .earlyExitRange = 0.2});
     chassis.turnToPoint(-30, 8, 650, {.forwards = false, .earlyExitRange = 0.2});
     chassis.moveToPoint(-30, 8, 2000, {.forwards = false, .minSpeed = 10, .earlyExitRange = 1});
-    chassis.turnToPoint(-30, -20, 650, {.maxSpeed = 80}, false);
-    chassis.moveToPoint(-30, -20, 900, {.maxSpeed = 50}, false);
+    chassis.turnToPoint(-30, -19.5, 650, {.maxSpeed = 80}, false);
+    chassis.moveToPoint(-30, -19.5, 880, {.maxSpeed = 45}, false);
     chassis.moveToPoint(-30, 36, 900, {.forwards = false, .maxSpeed = 80}, false);
     score3rdStage(true, 0);
     loaderToggle(false, 0);
@@ -122,7 +122,7 @@ void LEFT_ONLY_LONG() {
     // descore
     chassis.moveToPoint(-30, 20, 1500);
     descoreToggle(false, 0);
-    chassis.moveToPose(-17.2, 48, 180, 4500, {.forwards = false, .lead = 0.62, .earlyExitRange = 0.3}, false);
+    chassis.moveToPose(-17.2, 48, 180, 3600, {.forwards = false, .lead = 0.62, .earlyExitRange = 0.3}, false);
     leftMotors.move(124);
     rightMotors.move(0);
     pros::delay(1000);
@@ -136,19 +136,19 @@ void LEFT_ONLY_LONG() {
 void LEFT_ONLY_LONG_SHORT() {
     chassis.setPose(0, 0, -14);
     descoreToggle(false, 0);
-    loaderToggle(true, 300);
+    loaderToggle(true, 180);
     storing(true, 0);
-    chassis.moveToPoint(-5.65, 27.5, 800, {.maxSpeed = 80, .earlyExitRange = 0.2});
+    chassis.moveToPoint(-5.65, 27.5, 800, {.maxSpeed = 100, .earlyExitRange = 0.2});
     chassis.turnToPoint(-30, 15, 450, {.forwards = false, .earlyExitRange = 0.2});
     chassis.moveToPoint(-30, 15, 900, {.forwards = false, .minSpeed = 10, .earlyExitRange = 1});
     chassis.turnToHeading(180, 600);
     loaderToggle(false, 1350);
     score3rdStage(true, 1350);
-    chassis.moveToPoint(-30, 36, 1000, {.forwards = false, .maxSpeed = 80}, false);
+    chassis.moveToPoint(-30, 36, 980, {.forwards = false}, false);
     pros::delay(500);
     score3rdStage(false, 0);
     chassis.moveToPoint(-30, 20, 1000);
-    chassis.moveToPose(-16.2, 48, 180, 4000, {.forwards = false, .lead = 0.64, .earlyExitRange = 0.3}, false);
+    chassis.moveToPose(-16.2, 48, 180, 3600, {.forwards = false, .lead = 0.64, .earlyExitRange = 0.3}, false);
     leftMotors.move(124);
     rightMotors.move(0);
     pros::delay(1000);
@@ -165,23 +165,23 @@ void RIGHT_MIDDLE() {
     lowerStoring.move_voltage(12000);
     chassis.moveToPoint(6.2, 28.7, 1500, {.earlyExitRange = 3});
     loaderToggle(false, 1000);
-    chassis.turnToPoint(-1.4, 35, 800);
-    chassis.moveToPoint(-1.4, 35, 2100, {}, false);
-    score1stStage(true, 50);
-    pros::delay(1100);
+    chassis.turnToPoint(-1.4, 35.3, 800);
+    chassis.moveToPoint(-1.4, 35.3, 2100, {}, false);
+    score1stStage(true, 0);
+    pros::delay(1110);
     storing(true, 0);
-    chassis.moveToPoint(32, 4, 2000, {.forwards = false, .maxSpeed = 80, .earlyExitRange = 3});
+    chassis.moveToPoint(34, 4, 2000, {.forwards = false, .maxSpeed = 70, .earlyExitRange = 0.3});
     chassis.turnToHeading(180, 800);
     loaderToggle(true, 200);
-    chassis.moveToPoint(34.35, -22, 800, {.maxSpeed = 80});
-    chassis.moveToPoint(34.35, 22, 2000, {.forwards = false, .maxSpeed = 80});
+    chassis.moveToPoint(34, -22, 1000, {.maxSpeed = 45});
+    chassis.moveToPoint(34, 25, 2000, {.forwards = false, .maxSpeed = 80});
     score3rdStage(true, 1000);
     pros::delay(2000);
     loaderToggle(false, 0);
     score3rdStage(false, 0);
     descoreToggle(false, 0);
-    chassis.moveToPoint(34.35, 0, 1000, {.earlyExitRange = 0.3});
-    chassis.moveToPose(45.3, 34.1, 180, 2800, {.forwards = false, .lead = 0.62, .earlyExitRange = 0.3}, false);
+    chassis.moveToPoint(38, 7, 1000, {.earlyExitRange = 0.3});
+    chassis.moveToPose(46.2, 40, 180, 3600, {.forwards = false, .lead = 0.63, .earlyExitRange = 0.3}, false);
     leftMotors.move(124);
     rightMotors.move(0);
     pros::delay(200);
@@ -197,20 +197,20 @@ void RIGHT_ONLY_LONG() {
     loaderToggle(true, 200);
     storing(true, 0);
     chassis.moveToPoint(6.8, 28.7, 1500, {.earlyExitRange = 3});
-    chassis.turnToPoint(31, 10, 900, {.forwards = false, .minSpeed = 20, .earlyExitRange = 0.3});
-    chassis.moveToPoint(31, 10, 2000, {.forwards = false, .maxSpeed = 90});
+    chassis.turnToPoint(31.2, 10, 900, {.forwards = false, .minSpeed = 20, .earlyExitRange = 0.3});
+    chassis.moveToPoint(31.2, 10, 2000, {.forwards = false, .maxSpeed = 90});
     loaderToggle(true, 0);
-    chassis.turnToPoint(33, -20, 700, {}, false);
+    chassis.turnToPoint(33.5, -20, 700, {}, false);
     // loader
-    chassis.moveToPoint(33, -20, 1100, {.maxSpeed = 50}, false);
-    chassis.moveToPoint(33, 36, 1300, {.forwards = false, .maxSpeed = 70}, false);
+    chassis.moveToPoint(33.5, -20, 1100, {.maxSpeed = 50}, false);
+    chassis.moveToPoint(33.5, 36, 1300, {.forwards = false, .maxSpeed = 70}, false);
     score3rdStage(true, 0);
     pros::delay(1100);
-    chassis.moveToPoint(33, 4, 1500, {.earlyExitRange = 0.3});
+    chassis.moveToPoint(35.5, 10, 1500, {.earlyExitRange = 0.3});
     score3rdStage(false, 0);
     loaderToggle(false, 0);
     descoreToggle(false, 0);
-    chassis.moveToPose(44.7, 40.5, 180, 3500, {.forwards = false, .lead = 0.62, .earlyExitRange = 0.3}, false);
+    chassis.moveToPose(46.6, 40.5, 178, 3500, {.forwards = false, .lead = 0.64, .earlyExitRange = 0.3}, false);
     leftMotors.move(124);
     rightMotors.move(0);
     pros::delay(200);
@@ -232,12 +232,12 @@ void RIGHT_ONLY_LONG_SHORT() {
     chassis.moveToPoint(31.5, 10, 900, {.forwards = false, .maxSpeed = 100});
     chassis.turnToPoint(31.5, 36, 650, {.forwards = false}, false);
     score3rdStage(true, 700);
-    chassis.moveToPoint(31.5, 36, 990, {.forwards = false, .maxSpeed = 90}, false);
+    chassis.moveToPoint(31.5, 36, 990, {.forwards = false, .maxSpeed = 70}, false);
     pros::delay(600);
-    chassis.moveToPoint(31.5, 13, 1000, {});
+    chassis.moveToPoint(31.5, 13, 1000, {}, false);
     score3rdStage(false, 0);
     descoreToggle(false, 0);
-    chassis.moveToPose(42.3, 47.5, 180, 2500, {.forwards = false, .lead = 0.7}, false);
+    chassis.moveToPose(43.4, 47.5, 180, 2500, {.forwards = false, .lead = 0.7}, false);
     leftMotors.move(124);
     rightMotors.move(0);
     pros::delay(200);
@@ -584,7 +584,7 @@ void score2ndStage2(bool state, int waitTime) {
     pros::Task([=] {
         pros::delay(waitTime);
         reverse(true, 0);
-        pros::delay(200);
+        pros::delay(100);
         middleToggle(true, 0);
         if (state) storerToggle(true, 0);
         pros::delay(50);
