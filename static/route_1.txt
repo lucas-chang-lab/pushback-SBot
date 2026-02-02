@@ -1,0 +1,64 @@
+-20.237, -23.517, 100
+-21.866, -22.357, 100
+-23.494, -21.196, 100
+-25.123, -20.035, 100
+-26.752, -18.874, 99.217
+-28.38, -17.713, 96.623
+-30.009, -16.552, 93.958
+-31.638, -15.392, 91.214
+-33.266, -14.231, 88.386
+-34.895, -13.07, 85.464
+-36.524, -11.909, 82.438
+-38.152, -10.748, 79.297
+-39.781, -9.587, 76.027
+-41.409, -8.427, 72.609
+-43.038, -7.266, 69.022
+-44.667, -6.105, 65.238
+-46.157, -4.774, 61.225
+-47.611, -3.401, 56.926
+-49.036, -1.998, 52.274
+-50.418, -0.552, 47.166
+-51.733, 0.954, 41.433
+-52.94, 2.547, 34.771
+-53.921, 4.284, 26.503
+-54.159, 6.22, 20
+-52.687, 7.447, 40.744
+-50.72, 7.773, 71.252
+-48.721, 7.778, 67.595
+-46.726, 7.645, 63.727
+-44.736, 7.444, 59.608
+-42.749, 7.214, 55.183
+-40.763, 6.98, 50.37
+-38.774, 6.769, 45.046
+-36.781, 6.611, 39.002
+-34.781, 6.571, 31.832
+-32.797, 6.786, 22.5
+-31.096, 7.735, 20
+-31, 9.647, 45.466
+-31.954, 11.392, 40.921
+-32.874, 13.166, 34.162
+-33.443, 15.075, 25.711
+-33.095, 17.001, 20
+-31.478, 18.11, 46.74
+-29.51, 18.422, 74.007
+-27.513, 18.333, 70.494
+-25.537, 18.032, 66.796
+-23.588, 17.587, 62.879
+-21.668, 17.028, 58.701
+-19.779, 16.371, 54.202
+-17.923, 15.626, 49.295
+-16.107, 14.788, 43.841
+-14.345, 13.843, 37.606
+-12.67, 12.753, 30.108
+-11.191, 11.416, 20
+-10.805, 9.495, 0
+-10.805, 9.495, 0
+-6.867, -10.113, 0
+endData
+127
+100
+200
+-20.237, -23.517, -32.551, -14.74, -32.551, -14.74, -44.865, -5.963
+-44.865, -5.963, -73.948, 20.237, -25.739, -1.247, -31.241, 10.281
+-31.241, 10.281, -42.507, 26.787, -7.53, 13.818, -10.805, 9.495
+#PATH.JERRYIO-DATA {"appVersion":"0.10.0","format":"LemLib v0.5","gc":{"robotWidth":12,"robotHeight":12,"robotIsHolonomic":false,"showRobot":false,"uol":2.54,"pointDensity":2,"controlMagnetDistance":1.968503937007874,"fieldImage":{"displayName":"V5RC 2026 - Push Back","signature":"V5RC-PushBack-H2H-TopDownHighlighted-TileColor66_71","origin":{"__type":"built-in"}},"coordinateSystem":"VEX Gaming Positioning System"},"paths":[{"segments":[{"controls":[{"uid":"aVvfPezNtr","x":-20.237134998869625,"y":-23.517416332192347,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"J3S7KAZsM1","x":-44.86544532892846,"y":-5.963195139490838,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"vKlJXAVtLU"},{"controls":[{"uid":"J3S7KAZsM1","x":-44.86544532892846,"y":-5.963195139490838,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"RYPxoJYvjq","x":-73.94781178250857,"y":20.237134998869625,"lock":false,"visible":true,"__type":"control"},{"uid":"G8jhBm17YA","x":-25.739204327925314,"y":-1.2471357145859554,"lock":false,"visible":true,"__type":"control"},{"uid":"cv0onRBFHD","x":-31.241273656981015,"y":10.281009546292648,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"Mly1asQli1"},{"controls":[{"uid":"cv0onRBFHD","x":-31.241273656981015,"y":10.281009546292648,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"PeRg0y0LEB","x":-42.50741561647602,"y":26.787217533459735,"lock":false,"visible":true,"__type":"control"},{"uid":"gNTLdJUy0z","x":-7.529974881764797,"y":13.818054114971309,"lock":false,"visible":true,"__type":"control"},{"uid":"OInsHQUxpx","x":-10.805016149059856,"y":9.494999642141833,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"tevw1Tw7by"}],"pc":{"speedLimit":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":127,"label":"127"},"step":1,"from":20,"to":100},"bentRateApplicableRange":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":1,"label":"1"},"step":0.001,"from":0,"to":0.1},"maxDecelerationRate":127},"name":"Path","uid":"Hchp98msjk","lock":false,"visible":true}]}

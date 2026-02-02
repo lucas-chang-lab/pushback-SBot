@@ -60,7 +60,7 @@ void initialize() {
     //         // pros::lcd::print(6, "Back Proximity: %d", backop.get_proximity());
     //         // pros::lcd::print(6, "LOWER: %f", lowerStoring.get_temperature());
     //         pros::lcd::print(7, "UPPER: %f", upperStoring.get_temperature());
-    //         pros::lcd::print(5, "SCORING: %f", scoringIntake.get_temperature());
+    //         pros::lcd::print(5, "IMU: %d", imu.get_pitch());
 
     //         // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
     //         //  log position telemetry
@@ -70,16 +70,16 @@ void initialize() {
     //     }
     // });
 
-    // static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
+    static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
 
-    // pros::Task(
-    //     []() {
-    //         while (true) {
-    //             controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
-    //             pros::delay(100);
-    //         }
-    //     },
-    //     "idleTask");
+    pros::Task(
+        []() {
+            while (true) {
+                controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
+                pros::delay(100);
+            }
+        },
+        "idleTask");
 }
 
 void disabled() {}
