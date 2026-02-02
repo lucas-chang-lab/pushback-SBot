@@ -250,8 +250,8 @@ void botDrive() {
     // double driveR_cmd = driveR_pct * 1.27;
     // leftMotors.move(driveL_cmd);
     // rightMotors.move(driveR_cmd);
-    int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y)) * 1;
-    int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)) * 1;
+    int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+    int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)); // skill 0.87
     // skills is 0.87
     chassis.arcade(leftY, rightX, false, 0.5);
     pros::delay(25);
@@ -262,12 +262,12 @@ void intakeControl() {
     bool r2 = controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
 
     if (r1) {
-        if (isParking) {
-            scoringIntake.move_voltage(-6000);
+        if (middle_on) {
+            scoringIntake.move_voltage(-5000);
             storingIntake.move_voltage(-6000);
         } else {
             scoringIntake.move_voltage(-12000);
-            storingIntake.move_voltage(-12000);
+            storingIntake.move_voltage(-12000);//skill -5500 // normal -12000
             // scoringIntake.move_voltage(-6000);
             // storingIntake.move_voltage(-5500);
         }
@@ -275,8 +275,8 @@ void intakeControl() {
         if (middle_on) {
             // scoringIntake.move_voltage(-3000);
             // storingIntake.move_voltage(10000);
-            scoringIntake.move_voltage(-6000);
-            storingIntake.move_voltage(9000);
+            scoringIntake.move_voltage(-12000);//skill -1950 // normal -12000
+            storingIntake.move_voltage(12000);//skill 6000. // normal 12000
 
         } else if (isParking) {
             scoringIntake.move_voltage(6000); // 12000
@@ -340,7 +340,8 @@ void setUpKeyBind() {
         middle_fullSpeed = false;
 
         if (!middle_on) {
-            loader.set_value(1);
+            middle_on = true;
+            loader.set_value(middle_on);
             pros::Task([=] {
                 lemlib::Timer astrodom(1000);
                 while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue()) && !astrodom.isDone()) ||
@@ -360,7 +361,7 @@ void setUpKeyBind() {
         storingIntake.move_voltage(0);
 
         pros::delay(100);
-        loader.set_value(0);
+
     }
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
         store_on = !store_on;

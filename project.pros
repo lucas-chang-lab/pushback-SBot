@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "VTO",
+    "project_name": "vto",
     "target": "v5",
     "templates": {
       "kernel": {

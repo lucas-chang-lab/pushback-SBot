@@ -412,7 +412,7 @@ void SKILLS() {
         rightMotors.move(40);
         pros::delay(1500);
         setLastPose();
-        chassis.moveToPoint(0 + mmToInches(445), 59, 1400, {.forwards = false, .maxSpeed = 75}, false);
+        chassis.moveToPoint(0 + mmToInches(445), 57, 1400, {.forwards = false, .maxSpeed = 75}, false);
         score3rdStage(true, 0);
         loaderToggle(false, 0);
         pros::delay(1500);
@@ -489,25 +489,25 @@ void SKILLS() {
     // chassis.setPose()
     chassis.setPose(0 - mmToInches(distance_left.get()), -100, chassis.getPose().theta);
     chassis.turnToHeading(90, 760, {.earlyExitRange = 3});
-    chassis.moveToPoint(0 - mmToInches(430), -100, 1200, {.forwards = false, .earlyExitRange = 1});
+    chassis.moveToPoint(0 - mmToInches(410), -100, 1200, {.forwards = false, .earlyExitRange = 1});
 
     // score long
     chassis.turnToHeading(180, 760, {.earlyExitRange = 3});
-    chassis.moveToPoint(0 - mmToInches(430), -75, 1200, {.forwards = false, .maxSpeed = 70, .earlyExitRange = 1},
+    chassis.moveToPoint(0 - mmToInches(410), -75, 1200, {.forwards = false, .maxSpeed = 70, .earlyExitRange = 1},
                         false);
     score3rdStage(true, 0);
     loaderToggle(true, 0);
     pros::delay(1500);
     score3rdStage(false, 0);
     storing(true, 0);
-    chassis.moveToPoint(0 - mmToInches(430), -120, 1400, {.maxSpeed = 55}, false);
+    chassis.moveToPoint(0 - mmToInches(410), -120, 1400, {.maxSpeed = 55}, false);
     chassis.waitUntilDone();
     savePose();
     leftMotors.move(40);
     rightMotors.move(40);
     pros::delay(1200);
     setLastPose();
-    chassis.moveToPoint(0 - mmToInches(430), -75, 1200, {.forwards = false, .maxSpeed = 70}, false);
+    chassis.moveToPoint(0 - mmToInches(410), -75, 1200, {.forwards = false, .maxSpeed = 70}, false);
     score3rdStage(true, 0);
     loaderToggle(false, 500);
     pros::delay(1500);
@@ -516,17 +516,20 @@ void SKILLS() {
     chassis.moveToPoint(0 - mmToInches(1300), -150, 1400, {.maxSpeed = 80, .earlyExitRange = 5});
     chassis.turnToHeading(-105, 800, {.earlyExitRange = 5}, false);
     score1stStage(true,0);
-    while (imu.get_pitch() > -0.15) {
-    //while (distance_front.get_distance() == false || distance_front.get_distance() > 2000) {
-            rightMotors.move(75);
-            leftMotors.move(65);
-    }
-    pros::delay(10);
+    // while (imu.get_pitch() > -0.15) {
+    // //while (distance_front.get_distance() == false || distance_front.get_distance() > 2000) {
+    //         rightMotors.move(75);
+    //         leftMotors.move(65);
+    // }
+    rightMotors.move(75);
+    leftMotors.move(65);
+
+    pros::delay(1000);
     rightMotors.move(0);
     leftMotors.move(0);
     pros::delay(150);
-    rightMotors.move(10);
-    leftMotors.move(10);
+    rightMotors.move(60);
+    leftMotors.move(50);
     pros::delay(200);
     rightMotors.move(0);
     leftMotors.move(0);
