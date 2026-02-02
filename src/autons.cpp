@@ -1,4 +1,5 @@
 #include "lemlib/asset.hpp"
+#include "lemlib/timer.hpp"
 #include "main.h"
 #include "lemlib/api.hpp"
 #include "globals.hpp"
@@ -27,6 +28,7 @@ void wiggle(bool state, int waitTime);
 void savePose();
 void setLastPose();
 bool opticalBlock(int hue);
+bool opticalIsBlue(int hue);
 double mmToInches(double mm);
 void reverse(bool state, int waitTime);
 void antiJam();
@@ -363,16 +365,16 @@ void SKILLS() {
     chassis.setPose(0, 0, -14);
     storing(true, 0);
     chassis.moveToPoint(-4, 27.5, 1500, {.maxSpeed = 80, .earlyExitRange = 0.2});
-    chassis.turnToPoint(8.0, 37.1, 800, {.forwards = false, .minSpeed = 20});
-    chassis.moveToPose(8.0, 37.1, -131.3, 2000, {.forwards = false, .earlyExitRange = 0.2});
+    chassis.turnToPoint(8.2, 37, 800, {.forwards = false, .minSpeed = 20});
+    chassis.moveToPose(8.2, 37, -131.3, 2000, {.forwards = false, .earlyExitRange = 0.2});
     score2ndStage(true, 300);
     pros::delay(2000);
+    stuck(true);
 
     // first loader
     chassis.moveToPoint(-31.8, 2.2, 2600, {.maxSpeed = 100, .earlyExitRange = 0.2});
     loaderToggle(true, 200);
     chassis.turnToHeading(180, 600, {}, false);
-    stuck(true);
     storing(true, 300);
     chassis.moveToPoint(-31.8, -22, 700, {.maxSpeed = 50});
     chassis.waitUntilDone();
@@ -391,25 +393,26 @@ void SKILLS() {
     chassis.turnToPoint(-44.5, 85, 500, {}, false);
     storing(false, 0);
     chassis.moveToPose(-44.5, 85, 0, 3000, {}, false);
-    chassis.setPose(0 + mmToInches(distance_left.get()), chassis.getPose().y, chassis.getPose().theta);
-    chassis.turnToPoint(0 + mmToInches(450), chassis.getPose().y, 500, {.forwards = false});
+    chassis.turnToHeading(0, 800, {}, false);
+    chassis.setPose(0 + mmToInches(distance_left.get()), 85, chassis.getPose().theta);
+    chassis.turnToPoint(0 + mmToInches(440), 85, 500, {.forwards = false});
 
     // score long
-    chassis.moveToPoint(0 + mmToInches(450), chassis.getPose().y, 900, {.forwards = false});
+    chassis.moveToPoint(0 + mmToInches(440), 85, 900, {.forwards = false});
     chassis.turnToHeading(0, 650);
-    chassis.moveToPoint(0 + mmToInches(450), 60, 1000, {.forwards = false, .maxSpeed = 60}, false);
+    chassis.moveToPoint(0 + mmToInches(440), 60, 1000, {.forwards = false, .maxSpeed = 60}, false);
     score3rdStage(true, 0);
     loaderToggle(true, 0);
     pros::delay(1500);
     storing(true, 300);
-    chassis.moveToPoint(0 + mmToInches(450), 120, 1200, {.maxSpeed = 50}, false);
+    chassis.moveToPoint(0 + mmToInches(440), 120, 1200, {.maxSpeed = 50}, false);
     chassis.waitUntilDone();
     savePose();
     leftMotors.move(40);
     rightMotors.move(40);
     pros::delay(1500);
     setLastPose();
-    chassis.moveToPoint(0 + mmToInches(450), 60, 1400, {.forwards = false, .maxSpeed = 75}, false);
+    chassis.moveToPoint(0 + mmToInches(440), 60, 1400, {.forwards = false, .maxSpeed = 75}, false);
     score3rdStage(true, 0);
     loaderToggle(false, 0);
     pros::delay(1500);
@@ -446,10 +449,17 @@ void SKILLS() {
     chassis.moveToPoint(8.5, -37, 1000, {.maxSpeed = 80, .earlyExitRange = 1});
     chassis.moveToPoint(6, -44.5, 1000);
     stuck(false);
-    chassis.turnToPoint(-1.9, -51, 900, {.forwards = false, .maxSpeed = 100});
+    chassis.turnToPoint(-1.9, -51.3, 900, {.forwards = false, .maxSpeed = 100});
     loaderToggle(true, 0);
-    chassis.moveToPoint(-1.9, -51, 1200, {.forwards = false});
+    chassis.moveToPoint(-1.9, -51.3, 1200, {.forwards = false});
     score2ndStage(true, 10);
+    pros::Task([=] {
+        while (true) {
+            if (mid.get_proximity() > 200 && opticalIsBlue(mid.get_hue())) {
+                scoringIntake.move_voltage(0); break;
+            }
+        }
+    });
     pros::delay(3500);
     loaderToggle(false, 0);
     stuck(true);
@@ -476,28 +486,29 @@ void SKILLS() {
     chassis.moveToPoint(51, -17, 1200, {.minSpeed = 20, .earlyExitRange = 2});
     chassis.turnToHeading(180, 650);
     chassis.moveToPose(51, -100, 180, 2000, {.maxSpeed = 110, .earlyExitRange = 1}, false);
+    chassis.turnToHeading(180, 800, {}, false);
     // chassis.setPose()
     chassis.setPose(0 - mmToInches(distance_left.get()), -100, chassis.getPose().theta);
     chassis.turnToHeading(90, 760, {.earlyExitRange = 3});
-    chassis.moveToPoint(0 - mmToInches(440), -100, 1200, {.forwards = false, .earlyExitRange = 1});
+    chassis.moveToPoint(0 - mmToInches(430), -100, 1200, {.forwards = false, .earlyExitRange = 1});
 
     // score long
     chassis.turnToHeading(180, 760, {.earlyExitRange = 3});
-    chassis.moveToPoint(0 - mmToInches(440), -75, 1200, {.forwards = false, .maxSpeed = 70, .earlyExitRange = 1},
+    chassis.moveToPoint(0 - mmToInches(430), -75, 1200, {.forwards = false, .maxSpeed = 70, .earlyExitRange = 1},
                         false);
     score3rdStage(true, 0);
     loaderToggle(true, 0);
     pros::delay(1500);
     score3rdStage(false, 0);
     storing(true, 0);
-    chassis.moveToPoint(0 - mmToInches(440), -120, 1400, {.maxSpeed = 55}, false);
+    chassis.moveToPoint(0 - mmToInches(430), -120, 1400, {.maxSpeed = 55}, false);
     chassis.waitUntilDone();
     savePose();
     leftMotors.move(40);
     rightMotors.move(40);
     pros::delay(1200);
     setLastPose();
-    chassis.moveToPoint(0 - mmToInches(440), -75, 1200, {.forwards = false, .maxSpeed = 70}, false);
+    chassis.moveToPoint(0 - mmToInches(430), -75, 1200, {.forwards = false, .maxSpeed = 70}, false);
     score3rdStage(true, 0);
     loaderToggle(false, 500);
     pros::delay(1500);
@@ -515,11 +526,25 @@ void SKILLS() {
     rightMotors.move(0);
     leftMotors.move(0);
     pros::delay(200);
-    rightMotors.move(70);
-    leftMotors.move(60);
-    pros::delay(910);
-    rightMotors.move(0);
-    leftMotors.move(0);
+
+    bool stopParking = false;
+    lemlib::Timer Parking(800);
+    pros::Task([&Parking, &stopParking] {
+        while (true) {
+            if (distance_front.get_distance() >= 1800 || distance_front.get_distance() == false)  Parking.reset();
+            if (Parking.isDone()) {
+                stopParking = true; break;
+            }
+        }
+    });
+
+    while (distance_front.get_distance() == false || !stopParking ) {
+        rightMotors.move(55);
+        leftMotors.move(45);
+        pros::delay(5);
+    }
+    rightMotors.move(-10);
+    leftMotors.move(-10);
 }
 
 void TEST() {
@@ -568,15 +593,17 @@ void score2ndStage(bool state, int waitTime) {
         storingIntake.move_voltage(state ? 0 : 0);
         scoringIntake.move_voltage(state ? 0 : 0);
         pros::delay(50);
-        lowerStoring.move_voltage(state ? 7000 : 0);
+        lowerStoring.move_voltage(state ? 12000 : 0);
         upperStoring.move_voltage(state ? 7000 : 0);
         scoringIntake.move_voltage(state ? -5000 : 0);
         pros::delay(300);
-        storingIntake.move_voltage(state ? 6500 : 0);
-        scoringIntake.move_voltage(state ? -6000 : 0);
+        lowerStoring.move_voltage(state ? 12000 : 0);
+        upperStoring.move_voltage(state ? 6500 : 0);
+        scoringIntake.move_voltage(state ? -5000 : 0);
         pros::delay(500);
-        storingIntake.move_voltage(state ? 5200 : 0);
-        scoringIntake.move_voltage(state ? -6000 : 0);
+        lowerStoring.move_voltage(state ? 12000 : 0);
+        upperStoring.move_voltage(state ? 5200 : 0);
+        scoringIntake.move_voltage(state ? -4000 : 0);
     });
 }
 
@@ -645,9 +672,8 @@ void stuck(bool state) {
     pros::Task([=] {
         while (mid.get_proximity() > 200 && opticalBlock(mid.get_hue())) {
             scoringIntake.move(state ? -12000 : 0);
-            upperStoring.move(state ? -3000 : 0);
-            lowerStoring.move(state ? -2000 : 0);
         }
+        storing(true, 0);
     });
 }
 
@@ -713,7 +739,12 @@ bool opticalBlock(int hue) {
     bool isRed = (hue >= 0 && hue <= 20) || (hue >= 340 && hue <= 360);
     bool isBlue = (hue >= 155 && hue <= 240);
     return isRed || isBlue;
-} // namespace control
+}
+
+bool opticalIsBlue(int hue) {
+    bool isBlue = (hue >= 155 && hue <= 240);
+    return isBlue;
+} 
 
 void setLastPose() { chassis.setPose(lastX, lastY, chassis.getPose().theta); }
 
