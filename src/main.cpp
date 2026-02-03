@@ -70,16 +70,16 @@ void initialize() {
     //     }
     // });
 
-    static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
+    // static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
 
-    pros::Task(
-        []() {
-            while (true) {
-                controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
-                pros::delay(100);
-            }
-        },
-        "idleTask");
+    // pros::Task(
+    //     []() {
+    //         while (true) {
+    //             controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
+    //             pros::delay(100);
+    //         }
+    //     },
+    //     "idleTask");
 }
 
 void disabled() {}
@@ -177,6 +177,7 @@ bool loader_on = false;
 bool parker_on = false;
 bool store_on = false; // close
 bool descore_on = true;
+bool midDescore_on = false;
 bool isParking = false;
 bool middle_on = false;
 bool middle_fullSpeed = false;
@@ -368,6 +369,10 @@ void setUpKeyBind() {
         middle_on = false;
         middle.set_value(middle_on);
         storer.set_value(store_on);
+    }
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+        midDescore_on = !midDescore_on;
+        midDescore.set_value(midDescore_on);
     }
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
         parker_on = !parker_on;

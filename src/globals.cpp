@@ -11,7 +11,9 @@ pros::Motor upperStoring(10, pros::MotorGearset::blue);
 pros::Motor lowerStoring(-2, pros::MotorGearset::blue);
 pros::adi::DigitalOut loader('C');
 pros::adi::DigitalOut middle('A');
-pros::adi::DigitalOut parker('D');
+pros::adi::DigitalOut midDescore('D');
+
+pros::adi::DigitalOut parker('F');
 pros::adi::DigitalOut storer('B');
 pros::adi::DigitalOut descore('E');
 
