@@ -254,7 +254,8 @@ void botDrive() {
     int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
     int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)); // skill 0.87
     // skills is 0.87
-    chassis.arcade(leftY, rightX, false, 0.5);
+    //chassis.arcade(leftY, rightX, false, 0.5);
+    chassis.arcade(leftY* 0.87, rightX* 0.87, false, 0.5);
     pros::delay(25);
 }
 
@@ -264,21 +265,18 @@ void intakeControl() {
 
     if (r1) {
         if (middle_on) {
-            scoringIntake.move_voltage(-5000);
-            storingIntake.move_voltage(-6000);
+            scoringIntake.move_voltage(-4000);
+            storingIntake.move_voltage(-8000);
         } else {
             scoringIntake.move_voltage(-12000);
-            storingIntake.move_voltage(-12000);//skill -5500 // normal -12000
-            // scoringIntake.move_voltage(-6000);
-            // storingIntake.move_voltage(-5500);
+            //storingIntake.move_voltage(-12000);  // normal -12000
+            upperStoring.move_voltage(-8000); // skill: upper -8000 , 
+            lowerStoring.move_voltage(-5700); // skill: lower -5700
         }
     } else if (r2) {
         if (middle_on) {
-            // scoringIntake.move_voltage(-3000);
-            // storingIntake.move_voltage(10000);
-            scoringIntake.move_voltage(-12000);//skill -1950 // normal -12000
-            storingIntake.move_voltage(12000);//skill 6000. // normal 12000
-
+            scoringIntake.move_voltage(-12000); //skill: -2100 // normal: -12000
+            storingIntake.move_voltage(12000); // skill: 7000. // normal: 12000
         } else if (isParking) {
             scoringIntake.move_voltage(6000); 
             storingIntake.move_voltage(6000); 
@@ -296,7 +294,7 @@ void intakeControl() {
             scoringIntake.move_voltage(12000); 
             storingIntake.move_voltage(12000); 
         } else {
-            scoringIntake.move_voltage(0); // 7000
+            scoringIntake.move_voltage(0);
             storingIntake.move_voltage(0);
         }
     } else {
@@ -390,7 +388,7 @@ void rumble() {
         while (true) {
             if ((!middle_on && store_on) || middle_on) {
                 controller.rumble(".");
-                pros::delay(5);
+                pros::delay(300);
             } else {
                 controller.rumble(" ");
                 pros::delay(2000);
