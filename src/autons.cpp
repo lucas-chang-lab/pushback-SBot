@@ -405,7 +405,7 @@ void SKILLS() {
         loaderToggle(true, 0);
         pros::delay(1500);
         storing(true, 300);
-        chassis.moveToPoint(0 + mmToInches(435), 120, 1000, {.maxSpeed = 50}, false);
+        chassis.moveToPoint(0 + mmToInches(445), 120, 1000, {.maxSpeed = 50}, false);
         chassis.waitUntilDone();
         savePose();
         leftMotors.move(40);
@@ -425,13 +425,13 @@ void SKILLS() {
             rightMotors.move(75);
             leftMotors.move(65);
         }
-        pros::delay(80);
+        pros::delay(100);
         rightMotors.move(0);
         leftMotors.move(0);
-        pros::delay(100);
-        rightMotors.move(70);
-        leftMotors.move(60);
-        pros::delay(2100);
+        pros::delay(70);
+        rightMotors.move(72);
+        leftMotors.move(62);
+        pros::delay(2150);
         loaderToggle(false, 400);
         rightMotors.move_voltage(0);
         leftMotors.move_voltage(0);
