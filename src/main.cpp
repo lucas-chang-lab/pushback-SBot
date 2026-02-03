@@ -279,10 +279,10 @@ void intakeControl() {
             storingIntake.move_voltage(12000);//skill 6000. // normal 12000
 
         } else if (isParking) {
-            scoringIntake.move_voltage(6000); // 12000
-            storingIntake.move_voltage(6000); // 12000
+            scoringIntake.move_voltage(6000); 
+            storingIntake.move_voltage(6000); 
         } else if (!store_on && midstuck == false) {
-            if (upperStoring.get_torque() > 0.58) { // 0.53
+            if (upperStoring.get_torque() > 0.58) { 
                 lowerStoring.move_voltage(12000);
                 upperStoring.move_voltage(0);
                 scoringIntake.move_voltage(1000);
@@ -292,8 +292,8 @@ void intakeControl() {
                 storingIntake.move_voltage(12000);
             }
         } else if (midstuck == false) {
-            scoringIntake.move_voltage(12000); // 7000
-            storingIntake.move_voltage(12000); // 10800
+            scoringIntake.move_voltage(12000); 
+            storingIntake.move_voltage(12000); 
         } else {
             scoringIntake.move_voltage(0); // 7000
             storingIntake.move_voltage(0);
@@ -340,8 +340,8 @@ void setUpKeyBind() {
         middle_fullSpeed = false;
 
         if (!middle_on) {
-            middle_on = true;
-            loader.set_value(middle_on);
+            loader_on = true;
+            loader.set_value(loader_on);
             pros::Task([=] {
                 lemlib::Timer astrodom(1000);
                 while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue()) && !astrodom.isDone()) ||
