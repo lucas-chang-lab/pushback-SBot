@@ -6,6 +6,7 @@
 #include "pros/abstract_motor.hpp"
 #include "pros/misc.h"
 #include "pros/rtos.hpp"
+#include <iostream>
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -56,10 +57,11 @@ void initialize() {
     //         // // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
     //         // pros::lcd::print(5, "torque %f", upperStoring.get_torque());
     //         // pros::lcd::print(5, "auton time: %.2f ms", auton_time);
-    //         pros::lcd::print(6, "Distance: %d", distance_left.get());
+    //         // pros::lcd::print(6, "Distance: %d", distance_left.get());
     //         // pros::lcd::print(6, "Back Proximity: %d", backop.get_proximity());
     //         // pros::lcd::print(6, "LOWER: %f", lowerStoring.get_temperature());
-    //         pros::lcd::print(7, "UPPER: %f", upperStoring.get_temperature());
+    //         // pros::lcd::print(7, "UPPER: %f", upperStoring.get_temperature());
+            
     //         pros::lcd::print(5, "IMU: %d", imu.get_pitch());
 
     //         // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
@@ -70,7 +72,7 @@ void initialize() {
     //     }
     // });
 
-    static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
+    // static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
 
     pros::Task(
         []() {
@@ -137,7 +139,16 @@ static void screenTaskFn() {
         pros::lcd::print(3, "X: %f", chassis.getPose().x);
         pros::lcd::print(4, "Y: %f", chassis.getPose().y);
         pros::lcd::print(5, "Theta: %f", chassis.getPose().theta);
-
+        if (rightMotors.get_brake_mode() == pros::MotorBrake::brake) {
+            pros::lcd::print(6, "right brake");
+        } else {
+            pros::lcd::print(6, "right else");
+        }
+        if (leftMotors.get_brake_mode() == pros::MotorBrake::brake) {
+            pros::lcd::print(7, "left brake");
+        } else {
+            pros::lcd::print(7, "left else");
+        }
         lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
 
         // --- THIS PART WAS UNREACHABLE BEFORE, NOW IT'S INSIDE THE LOOP ---
@@ -191,6 +202,7 @@ void opcontrol() {
     descore.set_value(true);
     leftMotors.set_brake_mode(pros::MotorBrake::brake);
     rightMotors.set_brake_mode(pros::MotorBrake::brake);
+    
 
     pros::Task([=] {
         while (true) {
@@ -203,6 +215,7 @@ void opcontrol() {
             }
             midstuck = false;
             pros::delay(1);
+            
         }
     });
     while (true) {
@@ -211,7 +224,6 @@ void opcontrol() {
         control::setUpKeyBind();
 
         pros::delay(10);
-
         // printf("IMU pitch: %.2f\n", imu.get_pitch());
         // printf("Right Torque: %.2f\n", rightMotors.get_torque());
         // printf("Left Torque: %.2f\n", leftMotors.get_torque());
@@ -252,11 +264,13 @@ void botDrive() {
     // double driveL_cmd = driveL_pct * 1.27;
     // double driveR_cmd = driveR_pct * 1.27;
     // leftMotors.move(driveL_cmd);
+    leftMotors.set_brake_mode(pros::MotorBrake::brake);
+    rightMotors.set_brake_mode(pros::MotorBrake::brake);
     // rightMotors.move(driveR_cmd);
     int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
     int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)); // skill 0.87
     // skills is 0.87
-    chassis.arcade(leftY, rightX, false, 0.4);
+    chassis.arcade(leftY, rightX, false, 0.475);
     // chassis.arcade(leftY * 0.87, rightX * 0.87, false, 0.5); // skill 0.87
     pros::delay(25);
 }
@@ -343,12 +357,10 @@ void setUpKeyBind() {
         middle_fullSpeed = false;
 
         if (!middle_on) {
-            loader_on = true;
-            loader.set_value(loader_on);
             pros::Task([=] {
                 lemlib::Timer astrodom(1000);
-                while ((backop.get_proximity() > 200 && opticalBlock(backop.get_hue()) && !astrodom.isDone()) ||
-                       ((frontop.get_proximity() > 200) && opticalBlock(frontop.get_hue()))) {
+                while (((backop.get_proximity() > 200 && opticalBlock(backop.get_hue()))  ||
+                       (frontop.get_proximity() > 200) && opticalBlock(frontop.get_hue())) && !astrodom.isDone()) {
                     scoringIntake.move_voltage(-12000);
                     storingIntake.move_voltage(-12000);
                     pros::delay(5);
