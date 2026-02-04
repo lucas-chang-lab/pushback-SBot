@@ -29,7 +29,7 @@ const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",       "LEFT_ONLY_LONG"
                              "AWP_NOPUSH",   "SKILLS"};
 const int AUTON_COUNT = 10;
 bool auton_started = false;
-int current_auton = 9;
+int current_auton = 5;
 double auton_time = 0;
 
 void initialize() {
@@ -70,16 +70,16 @@ void initialize() {
     //     }
     // });
 
-    // static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
+    static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
 
-    // pros::Task(
-    //     []() {
-    //         while (true) {
-    //             controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
-    //             pros::delay(100);
-    //         }
-    //     },
-    //     "idleTask");
+    pros::Task(
+        []() {
+            while (true) {
+                controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
+                pros::delay(100);
+            }
+        },
+        "idleTask");
 }
 
 void disabled() {}
@@ -189,6 +189,8 @@ void opcontrol() {
     control::preauton();
     control::rumble();
     descore.set_value(true);
+    leftMotors.set_brake_mode(pros::MotorBrake::brake);
+    rightMotors.set_brake_mode(pros::MotorBrake::brake);
 
     pros::Task([=] {
         while (true) {
@@ -254,8 +256,8 @@ void botDrive() {
     int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
     int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)); // skill 0.87
     // skills is 0.87
-    //chassis.arcade(leftY, rightX, false, 0.5);
-    chassis.arcade(leftY* 0.87, rightX* 0.87, false, 0.5);
+    chassis.arcade(leftY, rightX, false, 0.4);
+    // chassis.arcade(leftY * 0.87, rightX * 0.87, false, 0.5); // skill 0.87
     pros::delay(25);
 }
 
@@ -269,14 +271,16 @@ void intakeControl() {
             storingIntake.move_voltage(-8000);
         } else {
             scoringIntake.move_voltage(-12000);
-            //storingIntake.move_voltage(-12000);  // normal -12000
-            upperStoring.move_voltage(-8000); // skill: upper -8000 , 
-            lowerStoring.move_voltage(-5700); // skill: lower -5700
+            storingIntake.move_voltage(-12000);  // normal -12000
+            // upperStoring.move_voltage(-8000); // skill: upper -8000 , 
+            // lowerStoring.move_voltage(-5700); // skill: lower -5700
         }
     } else if (r2) {
         if (middle_on) {
-            scoringIntake.move_voltage(-12000); //skill: -2100 // normal: -12000
-            storingIntake.move_voltage(12000); // skill: 7000. // normal: 12000
+            scoringIntake.move_voltage(-12000);
+            storingIntake.move_voltage(12000);
+            // scoringIntake.move_voltage(-2100); //skill: -2100 // normal: -12000
+            // storingIntake.move_voltage(7000); // skill: 7000. // normal: 12000
         } else if (isParking) {
             scoringIntake.move_voltage(6000); 
             storingIntake.move_voltage(6000); 

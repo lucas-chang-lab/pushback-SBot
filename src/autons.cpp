@@ -83,19 +83,19 @@ void LEFT_LONG() {
     chassis.moveToPoint(-29.9, 36, 1000, {.forwards = false, .maxSpeed = 80}, false);
     pros::delay(600);
     storing(true, 300);
-    chassis.moveToPoint(-29.9, -20, 1650, {.maxSpeed = 45}, false);
+    chassis.moveToPoint(-29.9, -22, 1580, {.maxSpeed = 55}, false);
     chassis.moveToPoint(-29.9, 8, 1000, {.forwards = false, .maxSpeed = 60}, false);
-    chassis.turnToPoint(9.1, 45.8, 650, {.forwards = false, .maxSpeed = 80, .earlyExitRange = 0.2}, false);
+    chassis.turnToPoint(9, 46.5, 650, {.forwards = false, .maxSpeed = 80, .earlyExitRange = 0.2}, false);
     // reverse(true, 1780);
     score2ndStage2(true, 800);
-    chassis.moveToPoint(9.1, 45.8, 2200, {.forwards = false, .maxSpeed = 80, .earlyExitRange = 0.2}, false);
+    chassis.moveToPoint(9, 46.5, 2200, {.forwards = false, .maxSpeed = 80, .earlyExitRange = 0.2}, false);
     pros::delay(1700);
     loaderToggle(false, 0);
     chassis.moveToPoint(-17, 18, 1200, {.maxSpeed = 100}, false);
     chassis.turnToHeading(180, 700);
     descoreToggle(false, 0);
     score2ndStage2(false, 300);
-    chassis.moveToPoint(-18.07, 45, 2800, {.forwards = false}, false);
+    chassis.moveToPoint(-18.07, 48, 2800, {.forwards = false}, false);
     leftMotors.move(124);
     rightMotors.move(0);
     pros::delay(1000);
@@ -172,18 +172,18 @@ void RIGHT_MIDDLE() {
     score1stStage(true, 0);
     pros::delay(1110);
     storing(true, 0);
-    chassis.moveToPoint(32, 4, 2000, {.forwards = false, .maxSpeed = 110, .earlyExitRange = 0.3});
-    chassis.turnToHeading(180, 800);
+    chassis.moveToPoint(32, 4, 1800, {.forwards = false, .maxSpeed = 110, .earlyExitRange = 0.3});
+    chassis.turnToHeading(180, 650);
     loaderToggle(true, 200);
-    chassis.moveToPoint(34, -22, 1000, {.maxSpeed = 45});
-    chassis.moveToPoint(34, 25, 2000, {.forwards = false, .maxSpeed = 80});
-    score3rdStage(true, 1000);
-    pros::delay(2000);
+    chassis.moveToPoint(34, -22, 860, {.maxSpeed = 50});
+    chassis.moveToPoint(34, 25, 1400, {.forwards = false, .maxSpeed = 95});
+    score3rdStage(true, 950);
+    pros::delay(1950);
     loaderToggle(false, 0);
     score3rdStage(false, 0);
     descoreToggle(false, 0);
-    chassis.moveToPoint(38, 7, 1000, {.earlyExitRange = 0.3});
-    chassis.moveToPose(46.2, 40, 180, 3600, {.forwards = false, .lead = 0.63, .earlyExitRange = 0.3}, false);
+    chassis.moveToPoint(38, 6, 1000, {.earlyExitRange = 0.3});
+    chassis.moveToPose(46.5, 40, 180, 3600, {.forwards = false, .lead = 0.66, .earlyExitRange = 0.3}, false);
     leftMotors.move(124);
     rightMotors.move(0);
     pros::delay(200);
@@ -399,40 +399,40 @@ void SKILLS() {
         chassis.moveToPose(-44.5, 85, 0, 3000, {}, false);
         chassis.turnToHeading(0, 800, {}, false);
         chassis.setPose(0 + mmToInches(distance_left.get()), 85, chassis.getPose().theta);
-        chassis.turnToPoint(0 + mmToInches(435), 85, 500, {.forwards = false});
+        chassis.turnToPoint(0 + mmToInches(455), 85, 500, {.forwards = false});
 
         // score long
-        chassis.moveToPoint(0 + mmToInches(435), 85, 900, {.forwards = false});
+        chassis.moveToPoint(0 + mmToInches(455), 85, 900, {.forwards = false});
         chassis.turnToHeading(0, 650);
-        chassis.moveToPoint(0 + mmToInches(435), 60, 1000, {.forwards = false, .maxSpeed = 60}, false);
+        chassis.moveToPoint(0 + mmToInches(455), 60, 1000, {.forwards = false, .maxSpeed = 60}, false);
         score3rdStage(true, 0);
         loaderToggle(true, 0);
         pros::delay(1500);
         storing(true, 300);
-        chassis.moveToPoint(0 + mmToInches(445), 120, 1000, {.maxSpeed = 50}, false);
+        chassis.moveToPoint(0 + mmToInches(455), 120, 1000, {.maxSpeed = 50}, false);
         chassis.waitUntilDone();
         savePose();
         leftMotors.move(40);
         rightMotors.move(40);
         pros::delay(1500);
         setLastPose();
-        chassis.moveToPoint(0 + mmToInches(435), 57, 1400, {.forwards = false, .maxSpeed = 75}, false);
+        chassis.moveToPoint(0 + mmToInches(455), 57, 1400, {.forwards = false, .maxSpeed = 75}, false);
         score3rdStage(true, 0);
         loaderToggle(false, 0);
         pros::delay(1500);
 
         // clear zone
-        chassis.moveToPoint(0 + mmToInches(900), 120, 1400, {.maxSpeed = 80, .earlyExitRange = 5});
+        chassis.moveToPoint(0 + mmToInches(910), 120, 1400, {.maxSpeed = 80, .earlyExitRange = 5});
         chassis.turnToHeading(75, 800, {}, false);
         storing(true, 0);
-                rightMotors.move(75);
-        leftMotors.move(65);
-        pros::delay(800);
+        rightMotors.move(73);
+        leftMotors.move(69);
+        pros::delay(1000);
         rightMotors.move(0);
         leftMotors.move(0);
-        pros::delay(70);
+        pros::delay(65);
         rightMotors.move(72);
-        leftMotors.move(62);
+        leftMotors.move(68);
         pros::delay(2050);
         loaderToggle(false, 400);
         rightMotors.move_voltage(0);
@@ -452,9 +452,9 @@ void SKILLS() {
         chassis.moveToPoint(8.5, -37, 1000, {.maxSpeed = 80, .earlyExitRange = 1});
         chassis.moveToPoint(6, -44.5, 1000);
         stuck(false);
-        chassis.turnToPoint(-1.8, -51.6, 900, {.forwards = false, .maxSpeed = 100});
+        chassis.turnToPoint(-1.9, -51.1, 900, {.forwards = false, .maxSpeed = 100});
         loaderToggle(true, 0);
-        chassis.moveToPoint(-1.8, -51.5, 1200, {.forwards = false});
+        chassis.moveToPoint(-1.9, -51.1, 1200, {.forwards = false});
     
     loaderToggle(true, 0);
     score2ndStage(true, 10);
@@ -491,18 +491,18 @@ void SKILLS() {
     // chassis.setPose()
     chassis.setPose(0 - mmToInches(distance_left.get()), -100, chassis.getPose().theta);
     chassis.turnToHeading(90, 760, {.earlyExitRange = 3});
-    chassis.moveToPoint(0 - mmToInches(415), -100, 1200, {.forwards = false, .earlyExitRange = 1});
+    chassis.moveToPoint(0 - mmToInches(410), -100, 1200, {.forwards = false, .earlyExitRange = 1});
 
     // score long
     chassis.turnToHeading(180, 760, {.earlyExitRange = 3});
-    chassis.moveToPoint(0 - mmToInches(415), -75, 1200, {.forwards = false, .maxSpeed = 70, .earlyExitRange = 1},
+    chassis.moveToPoint(0 - mmToInches(410), -75, 1200, {.forwards = false, .maxSpeed = 70, .earlyExitRange = 1},
                         false);
     score3rdStage(true, 0);
     loaderToggle(true, 0);
     pros::delay(1500);
     score3rdStage(false, 0);
     storing(true, 0);
-    chassis.moveToPoint(0 - mmToInches(420), -120, 1400, {.maxSpeed = 55}, false);
+    chassis.moveToPoint(0 - mmToInches(410), -120, 1400, {.maxSpeed = 55}, false);
     chassis.waitUntilDone();
     savePose();
     leftMotors.move(40);
@@ -523,15 +523,15 @@ void SKILLS() {
     //         rightMotors.move(75);
     //         leftMotors.move(65);
     // }
-    rightMotors.move(75);
-    leftMotors.move(65);
+    rightMotors.move(73);
+    leftMotors.move(69);
 
     pros::delay(1000);
     rightMotors.move(0);
     leftMotors.move(0);
-    pros::delay(150);
-    rightMotors.move(60);
-    leftMotors.move(50);
+    pros::delay(70);
+    rightMotors.move(68);
+    leftMotors.move(64);
     pros::delay(200);
     rightMotors.move(0);
     leftMotors.move(0);
@@ -563,17 +563,18 @@ void TEST() {
         chassis.moveToPoint(0 + mmToInches(900), 120, 1400, {.maxSpeed = 80, .earlyExitRange = 5});
         chassis.turnToHeading(75, 800, {}, false);
         storing(true, 0);
-        rightMotors.move(75);
-        leftMotors.move(65);
-        pros::delay(800);
+        rightMotors.move(73);
+        leftMotors.move(69);
+        pros::delay(1000);
         rightMotors.move(0);
         leftMotors.move(0);
-        pros::delay(70);
+        pros::delay(65);
         rightMotors.move(72);
-        leftMotors.move(62);
+        leftMotors.move(68);
         pros::delay(2050);
-        rightMotors.move(0);
-        leftMotors.move(0);
+        loaderToggle(false, 400);
+        rightMotors.move_voltage(0);
+        leftMotors.move_voltage(0);
 }
 
 namespace {
@@ -631,12 +632,12 @@ void score2ndStage2(bool state, int waitTime) {
     pros::Task([=] {
         pros::delay(waitTime);
         reverse(true, 0);
-        pros::delay(100);
+        pros::delay(10);
         middleToggle(true, 0);
         if (state) storerToggle(true, 0);
         pros::delay(50);
-        storingIntake.move_voltage(state ? 8000 : 0);
-        scoringIntake.move_voltage(state ? -4000 : 0);
+        storingIntake.move_voltage(state ? 9000 : 0);
+        scoringIntake.move_voltage(state ? -6000 : 0);
         pros::delay(500);
         scoringIntake.move_voltage(state ? -7000 : 0);
     });
