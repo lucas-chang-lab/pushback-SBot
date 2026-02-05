@@ -61,7 +61,7 @@ void initialize() {
     //         // pros::lcd::print(6, "Back Proximity: %d", backop.get_proximity());
     //         // pros::lcd::print(6, "LOWER: %f", lowerStoring.get_temperature());
     //         // pros::lcd::print(7, "UPPER: %f", upperStoring.get_temperature());
-            
+
     //         pros::lcd::print(5, "IMU: %d", imu.get_pitch());
 
     //         // pros::lcd::print(7, "RightMotor Watt: %f", rightMotors.get_power()); // heading
@@ -197,15 +197,11 @@ bool midstuck = false;
 void opcontrol() {
     control::preauton();
     control::rumble();
-    RIGHT_ONLY_LONG();
     // controller
     // loop to continuously update motors
-    control::preauton();
-    control::rumble();
     descore.set_value(true);
     leftMotors.set_brake_mode(pros::MotorBrake::brake);
     rightMotors.set_brake_mode(pros::MotorBrake::brake);
-    
 
     pros::Task([=] {
         while (true) {
@@ -218,7 +214,6 @@ void opcontrol() {
             }
             midstuck = false;
             pros::delay(1);
-            
         }
     });
     while (true) {
@@ -288,8 +283,8 @@ void intakeControl() {
             storingIntake.move_voltage(-8000);
         } else {
             scoringIntake.move_voltage(-12000);
-            storingIntake.move_voltage(-12000);  // normal -12000
-            // upperStoring.move_voltage(-8000); // skill: upper -8000 , 
+            storingIntake.move_voltage(-12000); // normal -12000
+            // upperStoring.move_voltage(-8000); // skill: upper -8000 ,
             // lowerStoring.move_voltage(-5700); // skill: lower -5700
         }
     } else if (r2) {
@@ -299,10 +294,10 @@ void intakeControl() {
             // scoringIntake.move_voltage(-2100); //skill: -2100 // normal: -12000
             // storingIntake.move_voltage(7000); // skill: 7000. // normal: 12000
         } else if (isParking) {
-            scoringIntake.move_voltage(6000); 
-            storingIntake.move_voltage(6000); 
+            scoringIntake.move_voltage(6000);
+            storingIntake.move_voltage(6000);
         } else if (!store_on && midstuck == false) {
-            if (upperStoring.get_torque() > 0.58) { 
+            if (upperStoring.get_torque() > 0.58) {
                 lowerStoring.move_voltage(12000);
                 upperStoring.move_voltage(0);
                 scoringIntake.move_voltage(1000);
@@ -312,8 +307,8 @@ void intakeControl() {
                 storingIntake.move_voltage(12000);
             }
         } else if (midstuck == false) {
-            scoringIntake.move_voltage(12000); 
-            storingIntake.move_voltage(12000); 
+            scoringIntake.move_voltage(12000);
+            storingIntake.move_voltage(12000);
         } else {
             scoringIntake.move_voltage(0);
             storingIntake.move_voltage(0);
@@ -362,8 +357,9 @@ void setUpKeyBind() {
         if (!middle_on) {
             pros::Task([=] {
                 lemlib::Timer astrodom(1000);
-                while (((backop.get_proximity() > 200 && opticalBlock(backop.get_hue()))  ||
-                       (frontop.get_proximity() > 200) && opticalBlock(frontop.get_hue())) && !astrodom.isDone()) {
+                while (((backop.get_proximity() > 200 && opticalBlock(backop.get_hue())) ||
+                        (frontop.get_proximity() > 200) && opticalBlock(frontop.get_hue())) &&
+                       !astrodom.isDone()) {
                     scoringIntake.move_voltage(-12000);
                     storingIntake.move_voltage(-12000);
                     pros::delay(5);
@@ -379,7 +375,6 @@ void setUpKeyBind() {
         storingIntake.move_voltage(0);
 
         pros::delay(100);
-
     }
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
         store_on = !store_on;
