@@ -30,7 +30,7 @@ const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",       "LEFT_ONLY_LONG"
                              "AWP_NOPUSH",   "SKILLS"};
 const int AUTON_COUNT = 10;
 bool auton_started = false;
-int current_auton = 5;
+int current_auton = 4;
 double auton_time = 0;
 
 void initialize() {
@@ -195,6 +195,9 @@ bool middle_fullSpeed = false;
 bool midstuck = false;
 
 void opcontrol() {
+    control::preauton();
+    control::rumble();
+    RIGHT_ONLY_LONG();
     // controller
     // loop to continuously update motors
     control::preauton();
