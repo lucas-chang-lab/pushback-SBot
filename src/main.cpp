@@ -30,7 +30,7 @@ const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",       "LEFT_ONLY_LONG"
                              "AWP_NOPUSH",   "SKILLS"};
 const int AUTON_COUNT = 10;
 bool auton_started = false;
-int current_auton = 4;
+int current_auton = 9;
 double auton_time = 0;
 
 void initialize() {
@@ -74,14 +74,14 @@ void initialize() {
 
     // static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
 
-    pros::Task(
-        []() {
-            while (true) {
-                controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
-                pros::delay(100);
-            }
-        },
-        "idleTask");
+    // pros::Task(
+    //     []() {
+    //         while (true) {
+    //             controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
+    //             pros::delay(100);
+    //         }
+    //     },
+    //     "idleTask");
 }
 
 void disabled() {}
@@ -268,7 +268,7 @@ void botDrive() {
     int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
     int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)); // skill 0.87
     // skills is 0.87
-    chassis.arcade(leftY, rightX, false, 0.475);
+    chassis.arcade(leftY, rightX, false, 0.5);
     // chassis.arcade(leftY * 0.87, rightX * 0.87, false, 0.5); // skill 0.87
     pros::delay(25);
 }
