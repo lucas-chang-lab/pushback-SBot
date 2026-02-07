@@ -72,16 +72,16 @@ void initialize() {
     //     }
     // });
 
-    // static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
+    static pros::Task screenTask([]() { autonSelecter::screenTaskFn(); }, "screenTask");
 
-    // pros::Task(
-    //     []() {
-    //         while (true) {
-    //             controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
-    //             pros::delay(100);
-    //         }
-    //     },
-    //     "idleTask");
+    pros::Task(
+        []() {
+            while (true) {
+                controller.print(0, 0, "%s", AUTON_NAMES[current_auton]);
+                pros::delay(100);
+            }
+        },
+        "idleTask");
 }
 
 void disabled() {}
