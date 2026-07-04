@@ -17,6 +17,7 @@ void intakeControl();
 void setUpKeyBind();
 void rumble();
 bool opticalBlock(int hue);
+float chaspeed = 1;
 } // namespace control
 
 namespace autonSelecter {
@@ -30,7 +31,7 @@ const char* AUTON_NAMES[] = {"LEFT_MIDDLE",  "LEFT_LONG",       "LEFT_ONLY_LONG"
                              "AWP_NOPUSH",   "SKILLS"};
 const int AUTON_COUNT = 10;
 bool auton_started = false;
-int current_auton = 9;
+int current_auton = 1;
 double auton_time = 0;
 
 void initialize() {
@@ -108,7 +109,7 @@ void autonomous() {
         case 6: RIGHT_ONLY_LONG_SHORT(); break;
         case 7: AWP_PUSH(); break;
         case 8: AWP_NOPUSH(); break;
-        case 9: SKILLS(); break; // SKILLS();
+        case 9: TEST(); break; // SKILLS();
 
         default: break;
     }
@@ -199,7 +200,7 @@ void opcontrol() {
     control::rumble();
     // controller
     // loop to continuously update motors
-    descore.set_value(true);
+
     leftMotors.set_brake_mode(pros::MotorBrake::brake);
     rightMotors.set_brake_mode(pros::MotorBrake::brake);
 
@@ -268,7 +269,7 @@ void botDrive() {
     int leftY = (controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
     int rightX = (controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)); // skill 0.87
     // skills is 0.87
-    chassis.arcade(leftY, rightX, false, 0.5);
+    chassis.arcade(leftY * chaspeed, rightX * chaspeed, false, 0.5);
     // chassis.arcade(leftY * 0.87, rightX * 0.87, false, 0.5); // skill 0.87
     pros::delay(25);
 }
@@ -332,24 +333,7 @@ void setUpKeyBind() {
         descore_on = !descore_on;
         descore.set_value(descore_on);
     }
-    // if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
-    //     storer.set_value(false);
-    //     scoringIntake.move_voltage(12000);
-    //     storingIntake.move(12000);
-    //     while (imu.get_pitch() > -0.15) {
-    //         rightMotors.move(78);
-    //         leftMotors.move(68);
-    //     }
-    //     pros::delay(50);
-    //     rightMotors.move(0);
-    //     leftMotors.move(0);
-    //     pros::delay(200);
-    //     rightMotors.move(70);
-    //     leftMotors.move(60);
-    //     pros::delay(2300);
-    //     rightMotors.move_voltage(0);
-    //     leftMotors.move_voltage(0);
-    // }
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) { chaspeed = 1; }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
         middle_fullSpeed = false;
